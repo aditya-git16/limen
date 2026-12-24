@@ -1,0 +1,44 @@
+# Python & build artifacts
+venv/
+__pycache__/
+*.py[cod]
+*.dylib
+*.so
+*.o
+.DS_Store
+
+# Simulation data, checkpoints, and outputs
+*.npz
+*.ckpt
+*.png
+*.jpg
+*.pdf
+*.log
+*.json
+sim/src/out/
+sim/jobs/
+sim/notes/
+
+# Local research workspace, logs, reviews, and scratch folders
+AGENTS.md
+RESEARCH_LOG.md
+questions.md
+docs/
+papers/
+loop/
+review/
+cycles/
+verify/
+page/
+story/
+results/
+work/notes/
+work/runs/
+work/.claude/
+.claude/
+
+# Retired / intermediate run folders
+sim/runs/003/
+sim/runs/005/
+sim/runs/006/
+sim/runs/007/
