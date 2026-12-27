@@ -11,7 +11,7 @@ The folder names are those of the working project, so the scripts and the finger
 | `s6_solver/` | steady solver for strip and disc | Table 7 |
 | `s6_morales/` | argon probe at the printed ionisation rate | Section 5 |
 | `rule/`, `packet/`, `attack/` | the rule as fixed, the specifications for the second code with the sealed forecasts, the comparison with a friction-only rival | Section 4.6 |
-| `LOCKS.log` | time and SHA-256 fingerprint of every forecast file | Table 10 |
+| `LOCKS.log` | time and SHA-256 fingerprint of the forecast files of the final stage | Table 10 |
 
 `verify/018_codex_unified_rule/` and `verify/019_codex_radial_v2/` hold the second code, its raw logs and its scores (Table 9). `work/sprint_016_complete_solution/` holds one earlier strip run used in Figure 5.
 

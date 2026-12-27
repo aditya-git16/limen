@@ -8,7 +8,7 @@
 
 ## Abstract
 
-The fate of a virtual cathode depends on how rapidly the surrounding boundaries remove ions formed by charge exchange. We obtain a criterion for persistence by comparing removal and supply in the limiting configuration of the potential well. For a floating wall with positive zero-loss potential $V_0$, the ratio of these rates is $C=\nu_{\mathrm{loss}}\nu_{\mathrm{i}} L^2/[c_{\mathrm{s}}^2(eV_0/T_{\mathrm{e}})]$ in the friction-limited regime. A planar calculation gives distinct thresholds for a dip ($C>2$) and for a negative wall potential relative to the outer half of the gap ($C>3.736$). Kinetic calculations give dip limits of 4.2–7.0 for the cylinders and 7.2–9.6 for the spheres studied. An independent particle code met 5/7 forecasts in the first campaign, missing both curved walls, and 4/4 runs on new curved walls in the second. Above the calculated limit the same parameters can support either sheath. The criterion constrains existence and leaves branch selection dependent on preparation.
+The fate of a virtual cathode depends on how rapidly the surrounding boundaries remove ions formed by charge exchange. We obtain a criterion for persistence by comparing removal and supply in the limiting configuration of the potential well. For a floating wall with positive zero-loss potential $V_0$, the ratio of these rates is $C=\nu_{\mathrm{loss}}\nu_{\mathrm{i}} L^2/[c_{\mathrm{s}}^2(eV_0/T_{\mathrm{e}})]$ in the friction-limited regime. A planar calculation gives distinct thresholds for a dip ($C>2$) and for a negative wall potential relative to the outer half of the gap ($C>3.736$). Kinetic calculations give dip limits of 4.2–7.0 for the cylinders and 7.2–9.6 for the spheres studied. For a plane started from a uniform plasma, a time-dependent model predicts which sheath forms in 10 of 10 particle simulations. An independent particle code met 5/7 forecasts in the first campaign, missing both curved walls, and 4/4 runs on new curved walls in the second. Above the calculated limit the same parameters can support either sheath. The criterion constrains existence and leaves branch selection dependent on preparation.
 
 **Keywords** emissive sheath, virtual cathode, inverse sheath, ion trapping, charge exchange, particle-in-cell simulation, bistability
 
@@ -152,7 +152,7 @@ $^{a}$ $n_0(T_{\mathrm{e}}/m_{\mathrm{e}})^{1/2}$. $^{b}$ Potential relative to 
 
 Table 3 specifies the particle-in-cell (PIC) calculations. The radial solver conserves angular momentum between collisions and iterates the electrostatic field at zero wall current, with a target rms change of $2\times10^{-4}\,T_{\mathrm{e}}/e$. On the plane we evolve the Vlasov–Poisson equations in time so that the emitted electron stream can excite ion waves. For the radial descents a dip must satisfy $D/L<0.90$ for more than half the averaging window.
 
-We fixed the forecasts and tolerances before the corresponding particle runs and recorded their SHA-256 fingerprints. Each test retains its original score (table 10). A separate implementation by Codex used the written specification without access to the first code or sealed predictions. The disc specification disclosed the first particle result, making that comparison partly blind.
+We fixed the forecasts and tolerances before the corresponding particle runs and recorded their SHA-256 fingerprints. Each test listed in table 10 retains its original score. A separate implementation by Codex used the written specification without access to the first code or sealed predictions. The disc specification disclosed the first particle result, making that comparison partly blind.
 
 ## 4. Results
 
@@ -181,6 +181,8 @@ We fixed the forecasts and tolerances before the corresponding particle runs and
 The two vertical lines in figure 2(a) separate two physical events. At $C=2$ the dip edge reaches the end of the gap. The wall remains above the mean plasma potential until the area of the profile above $V_{\mathrm{w}}$ in the outer half compensates the area below it. This occurs at $C=3.736$. In the intervening band a positive wall can support a dip. A10 illustrates why the distinction matters. Its wall is positive, but the saved particle record shows no open dip.
 
 At larger $C$ the particle points lie systematically below the friction curve. The emitted electron stream excites ion waves whose mean force increases the potential rise from the minimum. In the planar descent the wave contribution spans 0.043–$0.111\,T_{\mathrm{e}}/e$, compared with 0.010–0.020 on the cylinder and at most 0.005 on the sphere. The steady calculation for plane I met only 1 of 8 stages and was withdrawn. The time-dependent calculation captures the additional rise. In table 4 both models give 10 of 10 signs, but the voltage tolerance is met in 9 of 10 cases by the time-dependent solver and 1 of 10 by the closed form.
+
+All ten simulations started from a uniform plasma. For this start the time-dependent solver also predicted which sheath forms. It gave a dip for A1–A8 and none for A9 and A10, and the particle simulations agreed in 10 of 10 cases. A10 lies above the planar limit, where the criterion alone admits a dip. This selection result applies to the plane and to this start. On curved walls the forecasts of the final branch failed (section 4.3).
 
 ### 4.2. Curvature and the loss of the dip
 
@@ -247,7 +249,7 @@ These pairs were identified retrospectively. Two incorrectly prepared starts led
 
 The field in figure 5(d) provides an escape path that a normal profile alone cannot reveal. At $y=0$ the mean potential has a minimum of $-0.72$ V relative to the strip at $x=0.75$ mm. At this height the potential falls towards the neighbour as $y$ increases. An ion confined in the normal direction can follow this lateral gradient out of the well. Reflecting ions at the edge interrupts the flux while retaining the bias.
 
-In figure 5(a) the matched strip runs share the initial state and seed. Closure raises the wall from $-14.5$ to $-0.3$ V. The axial well actually deepens from 0.96 to 1.84 V, measured from its lower rim. The independent code gives 0.94 and 2.61 V. The intervention removes the large voltage drop to the plasma while leaving local confinement intact. Two finer forecasts of the final state failed. The disc rises from $-31.5$ to $-1.0$ V with different seeds for the two paths and incomplete relaxation of the closed case (table 7).
+In figure 5(a) the matched strip runs share the initial state and seed. Closure raises the wall from $-14.5$ to $-0.3$ V. The axial well actually deepens from 0.96 to 1.84 V, measured from its lower rim. The independent code gives 0.94 and 2.61 V. The intervention removes the large voltage drop to the plasma while leaving local confinement intact. Two finer forecasts of the final state failed. The disc rises from $-31.5$ to $-1.0$ V with different seeds for the two paths and incomplete relaxation of the closed case (table 7). With the exit closed, neither emitter reached a settled inverse state within the simulated time. Both walls rose to about the plasma potential, below $V_0\simeq+1.7$ V.
 
 Transferring a strip escape length to a disc predicted $0.50$–$0.67\,\nu_{\mathrm{i}}$ instead of $1.16\,\nu_{\mathrm{i}}$. The disc confines ions predominantly in an annulus, shortening the escape path. For a new disc of radius 4 mm at 55 V, the self-consistent calculation predicted $-44.47$ V and $2.09\,\nu_{\mathrm{i}}$. The particle calculation gave $-44.77$ V and $2.13\,\nu_{\mathrm{i}}$, and the independent calculation gave $-44.81$ V and $2.26\,\nu_{\mathrm{i}}$ (inset, figure 5b). This comparison tests the open disc alone.
 
@@ -295,7 +297,7 @@ The first specification allowed two readings of the outer half. Weighting the ou
 
 Campaign 2 fixed the reference at $r\ge R+L/2$. Figure 6 compares the sealed profiles with the second code at two new radii. The curves nearly coincide through the minima. The residual panels resolve both the difference near the dip edge and a narrow reservoir feature. All four runs passed (4/4). The wall errors were 0.0051 and $0.0027\,T_{\mathrm{e}}/e$ on the cylinder and 0.0017 and $0.0019\,T_{\mathrm{e}}/e$ on the sphere. The respective width errors were 0.031 and 0.017, and 0.008 and 0.006.
 
-The external audit covered the first comparison and its consistency, excluding source code and literature. Confirmation extends to the planar points P1a and P1b, the strip voltage intervention and the partly blind disc point. The new radial states are independently reproduced and await external audit. Neither radial test measures the floor.
+After the first campaign was scored, Codex, which also wrote the second code, audited the comparison and its consistency. This was not an external review, and it excluded source code and literature. Confirmation extends to the planar points P1a and P1b, the strip voltage intervention and the partly blind disc point. The new radial states are independently reproduced but were not part of this audit. Neither radial test measures the floor.
 
 ## 5. Comparison with published studies
 
@@ -311,7 +313,7 @@ For the curved walls, forecast states at large $C$ had been iterated only to $(1
 
 ## 7. Conclusion
 
-The limiting ion balance separates the onset of a potential dip from the reversal of the wall voltage. In the planar friction model the first occurs at $C=2$ and the second at $C=3.736$. Ion waves determine much of the additional planar voltage drop. Radial convergence instead raises the loss required to maintain the dip. At a finite emitter the neighbouring conductor controls that loss through the lateral field. The resulting criterion restricts the accessible sheaths, while the coexisting solutions show why a forecast of the final branch requires information about the preparation.
+The limiting ion balance separates the onset of a potential dip from the reversal of the wall voltage. In the planar friction model the first occurs at $C=2$ and the second at $C=3.736$. Ion waves determine much of the additional planar voltage drop. Radial convergence instead raises the loss required to maintain the dip. At a finite emitter the neighbouring conductor controls that loss through the lateral field. The resulting criterion restricts the accessible sheaths, while the coexisting solutions show why a forecast of the final branch requires information about the preparation. For a plane started from a uniform plasma the outcome was predicted in 10 of 10 cases.
 
 ## Acknowledgments
 
@@ -355,7 +357,7 @@ The planar test required at least 9 of 10 signs and 8 of 10 voltages within tole
 
 The independent seeds were 1801 and 1802 for each plane, 1821 and 1822 for J, 1831 and 1832 for K, 1841 for the disc and 1851 for both strip runs. The second campaign used 1921 and 1922 for the cylinder and 1931 and 1932 for the sphere. The specification disclosed the first strip and disc results. The disc loss tolerance was $0.3135\,\nu_{\mathrm{i}}$.
 
-**Table 10.** Record of all forecasts fixed before the corresponding simulations, with their outcome under the criteria set in advance.
+**Table 10.** Record of the forecasts of the final stage of the work and of the three earlier tests of the friction law, all fixed before the corresponding simulations, with their outcome under the criteria set in advance. Earlier stages produced about 60 further forecast files, some of them refuted, which are not listed.
 
 | Subject | Forecast | Outcome |
 | --- | --- | --- |
@@ -377,5 +379,6 @@ The independent seeds were 1801 and 1802 for each plane, 1821 and 1822 for J, 18
 | Strip, $\Delta V=0.5$ and 3 V | dip lost at 0.5 V, kept at 3 V | not decided: met at 0.5 V, missed at 3 V |
 | Strip, $\Delta V=10$ V | wall stays below the plasma | met; loss 0.0588 against 0.09–0.13 |
 | Plane, 5 eV, noise-free | persistence of the inverse state (two tests) | refuted (starts wrongly prepared); not decided |
+| Argon probe, printed ionisation rate | ion density more than triples and no steady state is reached (two starts) | met for both starts |
 | Campaign 1 | seven points | 5/7 passed (table 9) |
 | Campaign 2 | two walls, two seeds each | 4/4 passed (table 9) |
