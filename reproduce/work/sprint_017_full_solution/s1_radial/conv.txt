@@ -1,0 +1,48 @@
+== 2 4 Cs=17 N=450 dr=.033
+  C   8.00 V +0.1969 D/L 0.000 b 0.199 ji/loss 0.000 ok it 60 36s
+  C   8.62 V +0.0443 D/L 0.891 b 0.250 ji/loss 0.000 ok it 18 38s
+  C   8.00 V +0.1960 D/L 0.000 b 0.198 ji/loss 0.000 ok it 49 42s
+  C   8.30 V +0.1865 D/L 0.000 b 0.241 ji/loss 0.000 NC 1e-01 it 91 50s
+  C   8.46 V +0.0469 D/L 0.896 b 0.250 ji/loss -0.000 ok it 9 50s
+  C   8.30 V +0.1967 D/L 0.000 b 0.199 ji/loss -0.000 ok it 37 53s
+END d2_K16_N450_dr0.033 V0 0.1927 dip state found down to C 8.46, lost at 8.30, V there +0.0469
+== 2 4 Cs=17 nv=16 nl=4 npos=4
+  C   8.62 V +0.0409 D/L 0.882 b 0.250 ji/loss 0.000 ok it 15 37s
+  C   8.00 V +0.1979 D/L 0.000 b 0.199 ji/loss 0.000 ok it 87 44s
+  C   8.30 V +0.0461 D/L 0.893 b 0.249 ji/loss 0.000 ok it 12 45s
+  C   8.00 V +0.1977 D/L 0.000 b 0.199 ji/loss 0.000 ok it 57 50s
+  C   8.15 V +0.0480 D/L 0.898 b 0.248 ji/loss 0.000 ok it 10 51s
+  C   8.00 V +0.1981 D/L 0.000 b 0.200 ji/loss 0.000 ok it 32 54s
+END d2_K16_nl4_npos4_nv16 V0 0.1977 dip state found down to C 8.15, lost at 8.00, V there +0.0480
+== 2 4 Cs=17 fill=0
+  C   8.00 V +0.1972 D/L 0.000 b 0.200 ji/loss 0.000 ok it 66 25s
+  C   8.62 V +0.0407 D/L 0.884 b 0.246 ji/loss 0.000 ok it 15 26s
+  C   8.00 V +0.1967 D/L 0.000 b 0.199 ji/loss 0.000 ok it 58 28s
+  C   8.30 V +0.0457 D/L 0.896 b 0.245 ji/loss 0.000 ok it 11 29s
+  C   8.00 V +0.1969 D/L 0.000 b 0.199 ji/loss 0.000 ok it 36 30s
+  C   8.15 V +0.1969 D/L 0.000 b 0.199 ji/loss 0.000 ok it 40 31s
+END d2_K16_fill0 V0 0.1924 dip state found down to C 8.30, lost at 8.15, V there +0.0457
+== 1 4 Cs=9 N=450 dr=.033
+  C   4.92 V +0.2022 D/L 0.000 b 0.205 ji/loss -0.000 ok it 47 35s
+  C   5.31 V +0.0510 D/L 0.888 b 0.240 ji/loss 0.000 ok it 19 37s
+  C   4.92 V +0.1183 D/L 0.866 b 0.271 ji/loss -0.000 NC 1e+00 it 84 44s
+  C   4.57 V +1.2719 D/L 0.000 b 1.491 ji/loss 0.000 NC 4e-02 it 41 51s
+  C   4.74 V +0.9905 D/L 0.000 b 1.105 ji/loss 0.000 NC 6e-02 it 51 58s
+  C   4.83 V +0.5517 D/L 0.000 b 0.613 ji/loss 0.000 NC 7e-02 it 68 65s
+END d1_K16_N450_dr0.033 V0 0.2023 dip state found down to C 4.92, lost at 4.83, V there +0.1183
+== 1 4 Cs=9 nv=16 nl=4 npos=4
+  C   4.92 V +0.2028 D/L 0.000 b 0.205 ji/loss 0.000 ok it 39 35s
+  C   5.31 V +0.0510 D/L 0.885 b 0.238 ji/loss 0.000 ok it 17 37s
+  C   4.92 V +0.2045 D/L 0.000 b 0.206 ji/loss 0.000 NC 1e-03 it 78 44s
+  C   5.11 V +0.0559 D/L 0.897 b 0.237 ji/loss 0.000 ok it 11 45s
+  C   4.92 V +0.2026 D/L 0.000 b 0.205 ji/loss 0.000 ok it 26 47s
+  C   5.02 V +0.2029 D/L 0.000 b 0.205 ji/loss 0.000 ok it 26 49s
+END d1_K16_nl4_npos4_nv16 V0 0.2017 dip state found down to C 5.11, lost at 5.02, V there +0.0559
+== 1 4 Cs=9 fill=0
+  C   4.92 V +0.2014 D/L 0.000 b 0.204 ji/loss 0.000 ok it 52 27s
+  C   5.31 V +0.0463 D/L 0.877 b 0.235 ji/loss 0.000 ok it 18 28s
+  C   4.92 V +0.2038 D/L 0.000 b 0.207 ji/loss 0.000 ok it 42 30s
+  C   5.11 V +0.0518 D/L 0.892 b 0.235 ji/loss 0.000 ok it 16 31s
+  C   4.92 V +0.2015 D/L 0.000 b 0.204 ji/loss 0.000 ok it 55 33s
+  C   5.02 V +0.2025 D/L 0.000 b 0.205 ji/loss 0.000 ok it 76 36s
+END d1_K16_fill0 V0 0.2020 dip state found down to C 5.11, lost at 5.02, V there +0.0518

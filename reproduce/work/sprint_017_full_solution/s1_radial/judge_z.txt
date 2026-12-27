@@ -1,0 +1,13 @@
+ZA1: dip 1.00 of the time | V -0.050 (solver -0.044) ok | D/L 0.69 (0.72) ok | guard 0.90 | stays, right | 4k:-0.04/0.72 6k:-0.14/0.53 8k:-0.09/0.61 10k:-0.01/0.78 12k:-0.11/0.61 14k:-0.02/0.73
+ZA2: dip 0.00 of the time | V +nan (solver +0.025) MISS | D/L nan (0.82) MISS | guard 0.90 | WRONG | 4k:+0.02/0.83 6k:-0.09/0.58 8k:+0.19/1.00 10k:+0.24/1.00 12k:+0.22/1.00 14k:+0.20/1.00
+ZC: dip 0.04 of the time | V +0.016 (solver +0.002) ok | D/L 0.80 (0.77) ok | guard 0.91 | WRONG | 4k:+0.00/0.77 6k:-0.20/0.34 8k:+0.11/0.99 10k:+0.12/1.00 12k:+0.11/1.00 14k:+0.10/1.00
+ZH: dip 0.00 of the time | V +nan (solver +0.065) MISS | D/L nan (0.86) MISS | guard 0.90 | WRONG | 4k:+0.06/0.86 6k:+0.13/1.00 8k:+0.26/1.00 10k:+0.23/1.00 12k:+0.25/1.00 14k:+0.24/1.00
+ZD1: dip 0.00 of the time | V +nan (solver -0.037) MISS | D/L nan (0.75) MISS | guard 0.90 | WRONG | 4k:-0.04/0.75 6k:+0.19/1.00 8k:+0.20/1.00 10k:+0.20/1.00 12k:+0.19/1.00 14k:+0.20/1.00
+ZD2: dip 0.00 of the time | V +nan (solver +0.021) MISS | D/L nan (0.83) MISS | guard 0.90 | WRONG | 4k:+0.02/0.84 6k:+0.19/1.00 8k:+0.20/1.00 10k:+0.19/1.00 12k:+0.20/1.00 14k:+0.20/1.00
+ZG1: dip 0.33 of the time | V -0.035 (solver -0.022) ok | D/L 0.71 (0.77) ok | guard 0.90 | WRONG | 4k:-0.02/0.77 6k:-0.05/0.70 8k:-0.04/0.69 10k:+0.17/1.00 12k:+0.14/1.00 14k:+0.14/1.00
+ZG2: dip 0.00 of the time | V +nan (solver +0.020) MISS | D/L nan (0.85) MISS | guard 0.90 | WRONG | 4k:+0.02/0.85 6k:+0.02/0.84 8k:+0.17/1.00 10k:+0.13/1.00 12k:+0.14/1.00 14k:+0.14/1.00
+ZA0: no dip 1.00 of the time | guard 0.90 | gone, right | 4k:+0.02/0.83 6k:+0.27/1.00 8k:+0.24/1.00 10k:+0.16/1.00 12k:+0.24/1.00 14k:+0.23/1.00
+ZH0: no dip 1.00 of the time | guard 0.90 | gone, right | 4k:+0.06/0.86 6k:+0.24/1.00 8k:+0.26/1.00 10k:+0.24/1.00 12k:+0.24/1.00 14k:+0.24/1.00
+ZD0: no dip 1.00 of the time | guard 0.90 | gone, right | 4k:+0.02/0.84 6k:+0.22/1.00 8k:+0.20/1.00 10k:+0.20/1.00 12k:+0.20/1.00 14k:+0.20/1.00
+ZG0: no dip 1.00 of the time | guard 0.90 | gone, right | 4k:+0.02/0.85 6k:+0.12/1.00 8k:+0.14/1.00 10k:+0.14/1.00 12k:+0.13/1.00 14k:+0.14/1.00
+stay 1 of 8, gone 4 of 4, marks 6 of 16: REFUTED

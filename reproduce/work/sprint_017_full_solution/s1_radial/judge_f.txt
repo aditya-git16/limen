@@ -1,0 +1,17 @@
+AU: dip share 1.00 | V -0.066 (solver -0.044) | D/L 0.67 (0.715) | guard 0.90 | state right
+AL: dip share 0.00 | V +nan (solver +0.025) | D/L nan (0.821) | guard 0.90 | state WRONG
+AE: dip share 0.00 | V +0.184 (solver +0.208) | D/L nan (None) | guard 0.90 | state right
+AW: dip share 0.86 | V +0.074 (solver +0.208) | D/L nan (None) | guard 0.90 | state WRONG
+BU: dip share 1.00 | V -0.056 (solver -0.040) | D/L 0.70 (0.734) | guard 0.90 | state right
+BL: dip share 0.00 | V +nan (solver +0.019) | D/L nan (0.832) | guard 0.90 | state WRONG
+BE: dip share 0.00 | V +0.171 (solver +0.193) | D/L nan (None) | guard 0.90 | state right
+BW: dip share 0.00 | V +0.173 (solver +0.193) | D/L nan (None) | guard 0.90 | state right
+CU: dip share 0.71 | V -0.032 (solver -0.052) | D/L 0.67 (0.575) | guard 0.90 | state right
+CL: dip share 0.00 | V +nan (solver +0.001) | D/L nan (0.764) | guard 0.90 | state WRONG
+CE: dip share 0.00 | V +0.055 (solver +0.103) | D/L nan (None) | guard 0.90 | state right
+CW: dip share 1.00 | V +nan (solver +0.103) | D/L nan (None) | guard 0.90 | state WRONG
+DU: dip share 0.00 | V +nan (solver -0.037) | D/L nan (0.748) | guard 0.90 | state WRONG
+DL: dip share 0.00 | V +nan (solver +0.008) | D/L nan (0.81) | guard 0.90 | state WRONG
+DE: dip share 0.00 | V +0.192 (solver +0.207) | D/L nan (None) | guard 0.91 | state right
+DW: dip share 0.00 | V +0.189 (solver +0.207) | D/L nan (None) | guard 0.91 | state right
+states 9 of 16, U and W both right in 1 of 4 walls, marks 9 of 40, void 0: REFUTED

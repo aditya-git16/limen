@@ -1,0 +1,4 @@
+a3: mean V 5 to 7 us -2.94, 6 to 7 us -1.10, slope +3.29 V/us, loss 0.0266, emitted density 3.80 | half-us V -17.4 -15.4 -13.8 -8.9 -5.6 -10.0 -7.7 -2.0 -0.6 -6.1 -7.5 -2.1 +0.3 -2.5
+a05: mean V 5 to 7 us -0.07, 6 to 7 us -0.61, slope -1.16 V/us, loss 0.0000, emitted density 3.61 | half-us V -17.4 -15.3 -13.6 -8.8 -2.9 -4.2 -5.7 -1.3 +0.4 +0.5 +0.5 +0.5 +0.2 -1.4
+W1 False W2 True
+VERDICT: NOT DECIDED

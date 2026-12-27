@@ -1,0 +1,525 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=0.88in,bottom=0.73in,left=0.7in,right=0.7in,columnsep=0.25in,headheight=14pt,headsep=14pt]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+\raggedbottom
+\renewcommand{\baselinestretch}{0.975}
+\usepackage{graphicx,booktabs,array,xcolor,fancyhdr,titlesec,caption,flushend,stfloats,multicol}
+\usepackage[hidelinks,colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\definecolor{linkblue}{HTML}{0000AA}
+\urlstyle{same}
+\graphicspath{{figures/}}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt}
+\titleformat{\section}{\sffamily\bfseries\normalsize}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\sffamily\itshape\normalsize}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 3pt}{4pt}
+\DeclareCaptionFont{cs}{\fontsize{8.6}{10.4}\selectfont}
+\captionsetup{font=cs,labelfont={sf,bf},labelsep=period,justification=justified,singlelinecheck=true}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[figure]{skip=5pt}
+\renewcommand{\arraystretch}{1.08}
+\renewcommand{\topfraction}{0.92}\renewcommand{\dbltopfraction}{0.92}\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{11pt plus 3pt}\setlength{\dbltextfloatsep}{11pt plus 3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8}{10}\selectfont\shorttitle}
+\fancyhead[R]{\sffamily\fontsize{8}{10}\selectfont A Anand}
+\fancyfoot[C]{\sffamily\fontsize{8}{10}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\fontsize{8}{10}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}}
+\emergencystretch=1.5em
+\newcommand{\nui}{\nu_{\mathrm{i}}}
+\newcommand{\nul}{\nu_{\mathrm{loss}}}
+\newcommand{\cs}{c_{\mathrm{s}}}
+\newcommand{\Te}{T_{\mathrm{e}}}
+\newcommand{\Tem}{T_{\mathrm{em}}}
+\newcommand{\lD}{\lambda_{\mathrm{D}}}
+\newcommand{\Cend}{C_{\mathrm{end}}}
+\newcommand{\Vw}{V_{\mathrm{w}}}
+\newcommand{\phipl}{\bar{\phi}_{\mathrm{pl}}}
+\newcommand{\tabsize}{\fontsize{8.4}{10.2}\selectfont}
+\newcommand{\shorttitle}{PC-1760: selection of space-charge-limited and inverse sheaths}
+\hypersetup{pdftitle={PC-1760: Selection of space-charge-limited and inverse sheaths at emitting electrodes},pdfauthor={Aditya Anand}}
+\begin{document}
+\twocolumn[{%
+\raggedright
+{\sffamily\bfseries\fontsize{17}{21}\selectfont Sheath selection at emitting electrodes by a trapped-ion balance (OpenRSI-Physics PC-1760)\par}
+\vspace{12pt}
+{\sffamily\bfseries\large Aditya Anand\par}
+\vspace{4pt}
+{\small\itshape Indian Institute of Technology Delhi, New Delhi, India\par}
+\vspace{4pt}
+{\small 28 December 2026\par}
+\vspace{12pt}
+{\sffamily\bfseries Abstract\par}
+\vspace{3pt}
+\begin{minipage}{\textwidth}\small\setlength{\parindent}{0pt}
+The fate of a virtual cathode depends on how rapidly the surrounding boundaries remove ions formed by charge exchange. We obtain a criterion for persistence by comparing removal and supply in the limiting configuration of the potential well. For a floating wall with positive zero-loss potential $V_0$, the ratio of these rates is $C=\nul\nui L^2/[\cs^2(eV_0/\Te)]$ in the friction-limited regime. A planar calculation gives distinct thresholds for a dip ($C>2$) and for a negative wall potential relative to the outer half of the gap ($C>3.736$). Kinetic calculations give dip limits of 4.2--7.0 for the cylinders and 7.2--9.6 for the spheres studied. An independent particle code met 5/7 forecasts in the first campaign, missing both curved walls, and 4/4 runs on new curved walls in the second. Above the calculated limit the same parameters can support either sheath. The criterion constrains existence and leaves branch selection dependent on preparation.
+\end{minipage}\par
+\vspace{8pt}
+{\small {\sffamily\bfseries Keywords:} emissive sheath, virtual cathode, inverse sheath, ion trapping, charge exchange, particle-in-cell simulation, bistability\par}
+\vspace{8pt}
+\hrule height 0.6pt
+\vspace{16pt}
+}]
+\thispagestyle{plain}
+
+\section{Introduction}
+\label{sec:intro}
+
+Divertors, Hall thrusters, emissive probes and cathodes can all return electrons to the surrounding plasma. At a floating surface the current must vanish. Once the emitted flux exceeds the flux that can escape, the electric field must return some of the emitted electrons. The location of this retarding field determines whether the plasma accelerates ions towards the surface or repels them.
+
+Figure~\ref{fig:mechanism}(a) illustrates the two possibilities. In the space-charge-limited (SCL) sheath of Hobbs and Wesson \cite{HW}, slow emitted electrons accumulate just outside the wall. Their space charge produces a local minimum in potential, the virtual cathode. An electron leaving the wall must surmount an energy barrier $e(\Vw-\phi_{\min})$. Beyond the minimum the potential rises towards the plasma, which lies above the wall. In an inverse sheath the wall itself lies above the plasma. The fall from the wall to the plasma retards the emitted electrons even in the absence of an extended well.
+
+The distinction is particularly important in a neutral gas. Charge exchange transfers the charge of a fast ion to a slow neutral. An ion formed near the minimum can lack the energy to reach either rim. As these cold ions accumulate, their positive charge compensates the emitted electron charge. Campanell and Umansky \cite{CU} showed in 2016 that this process can replace the classical sheath by an inverse sheath. Johnson and Campanell \cite{JC19} subsequently calculated the filling time.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.9\textwidth]{fig1_mechanism.pdf}
+\caption{(a) Planar Vlasov--Poisson profiles averaged over 6--12~$\mu$s. The shaded interval next to the wall extends to the return of the A4 profile to $\Vw$. The outer half defines the reference for each profile. A9 retains a shallow undershoot on the plasma side of the barrier. (b)--(d) Emitters (blue) with prescribed ion removal. Dashed outer boundaries mark the gap $L$. (e), (f) Strip and disc beside conductors (grey) at $\Vw-\Delta V$. Red arrows indicate lateral escape schematically.}
+\label{fig:mechanism}
+\end{figure*}
+
+The planar filling mechanism leaves open the effect of a finite ion escape path. We address PC-1760 by separating the existence of a dip, the sign of the floating potential and the dependence of the final state on its preparation.
+
+\section{Physical mechanism and kinetic selection criterion}
+
+\label{sec:theory}
+
+Consider a floating wall that emits electrons of temperature $\Tem$ into a gap of length $L$, filled with plasma of electron temperature $\Te$ and sound speed $\cs$. Ions collide with the gas at the rate $\nui$ and are removed from the dip at the rate $\nul$ per trapped ion. The potential of the wall relative to the plasma is $V=\Vw-\phipl$, with $\phipl$ the mean over the outer half of the gap. Ions with insufficient energy to cross the barrier remain trapped until heating or transport removes them. Their number satisfies
+\begin{equation}
+\frac{\mathrm{d}N}{\mathrm{d}t}=S-R .
+\label{eq:rate}
+\end{equation}
+
+At rest capture $S$ equals removal $R$ on either branch. The useful comparison is between the rates available as the dip approaches the full length $L$. For $\cs=(\Te/m_{\rm i})^{1/2}$ the friction-limited speed is $eV_0/(m_{\rm i}\nui L)$. Dividing by $L$ gives the replacement rate per ion. The ratio of removal to replacement is
+
+\begin{equation}
+C=\frac{\nul\,\nui\,L^2}{\cs^2\,(eV_0/\Te)},\qquad V_0>0 .
+\label{eq:C}
+\end{equation}
+$V_0$ is the potential at which the same wall floats without ion loss. For a wall of secondary yield $\gamma$ the current balance gives $eV_0=\Tem\ln\gamma$. A dip can last only if
+\begin{equation}
+C>\Cend ,
+\label{eq:crit}
+\end{equation}
+where the limit $\Cend$ is calculated for the geometry at hand. Table~\ref{tab:regimes} states the resulting selection.
+
+\begin{table*}[t]
+\caption{Selection of the sheath at a floating emitting wall. $V_0$ is the potential of the wall relative to the plasma in the absence of ion loss, $V$ that with ion loss, and $\Cend$ the limiting value of $C$ in the given geometry.}
+\label{tab:regimes}
+\centering\tabsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lp{0.42\textwidth}l@{}}
+\toprule
+Condition & Sheath & Wall potential \\
+\midrule
+$V_0>0$ and $C<\Cend$ & inverse sheath; a potential dip fills with ions & $V\simeq V_0>0$ \\
+$V_0>0$, $C>\Cend$, dip present & space-charge-limited sheath if $V<0$; dip in front of a positive wall if $V>0$ & $V(C)$, kinetic solution \\
+$V_0>0$, $C>\Cend$, inverse state also possible & bistable: the history of the wall selects the branch & $V(C)$ or $V_0$ \\
+$V_0\le0$ (weak emission) & $C$ is not defined; the wall is not above the plasma even without ion loss & -- \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The derivation assumes $\nui L/\cs\gtrsim1$ (1.5--6 here). When collisions are rare, the supply is limited by capture itself. In the opposite limit the drift slows as $\nui$ increases. We write $K=(\nui L/\cs)^2$. The rate $\nul$ acts on energetically bound ions in the secondary-emission simulations, on ions inside the dip in the radial model and on the trapped population crossing an edge in the finite geometries.
+
+\subsection{Plane}
+\label{sec:closed}
+Let the ions be cold and of uniform density $n$, with loss for $x<D$ and uniform return for $x>D$. Friction balances the electric force, and continuity determines the flux $\Gamma$,
+\begin{equation}
+m_{\mathrm{i}}\nui\Gamma=-ne\frac{\mathrm{d}\phi}{\mathrm{d}x},\quad
+\Gamma=\begin{cases}-\nul n x, & \!x\le D\\[2pt] -\nul n D\,\dfrac{L-x}{L-D}, & \!x>D .\end{cases}
+\label{eq:fluid}
+\end{equation}
+The dip extends from the wall to the first return to the wall potential at $x=D$. The barrier that returns the surplus of the emission has the same height with and without a dip, so that the bottom of the dip lies $V_0$ below the wall. With $y=x/L$ and $d=D/L$, integration gives
+\begin{equation}
+\frac{\phi-\Vw}{V_0}=
+\begin{cases}
+-1+\dfrac{C}{2}\,y^2, & y\le d\\[8pt]
+-1+C\left[\dfrac{d}{2}-\dfrac{d\,(1-y)^2}{2(1-d)}\right], & y>d .
+\end{cases}
+\label{eq:closed}
+\end{equation}
+This solution holds outside the thin layer of emitted electrons, whose outer side is $y=0$. The dip ends where $\phi=\Vw$, at
+\begin{equation}
+d^2=\frac{2}{C},
+\label{eq:d}
+\end{equation}
+which lies inside the gap only for $C>2$. The wall is at the mean potential of the outer half of the gap when
+\begin{equation}
+20d^2-16d+1=0,\qquad d=\frac{4+\sqrt{11}}{10},
+\label{eq:quad}
+\end{equation}
+that is, at
+\begin{equation}
+C=\frac{200}{(4+\sqrt{11})^2}=3.736 .
+\label{eq:c3736}
+\end{equation}
+For $2<C<3.736$ a dip exists in front of a wall that still floats above the plasma. The first limit does not depend on where beyond the dip the lost ions are returned. The second depends on it and on the region used as reference for the plasma (table~\ref{tab:sens}).
+
+\begin{table}[t]
+\caption{Dependence of the planar limits on the region over which the plasma potential is read. The existence limit $C=2$ is common to all rows.}
+\label{tab:sens}
+\centering\tabsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Reference region for $\phipl$ & $a$ & $D/L$ at $V=0$ & $C$ at $V=0$ \\
+\midrule
+Symmetry plane & 1 & 1.000 & 2.000 \\
+Outer quarter & 0.75 & 0.864 & 2.681 \\
+Outer half (used here) & 0.5 & 0.732 & 3.736 \\
+Whole gap & 0 & 0.500 & 8.000 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\subsection{Curvature and lateral loss}
+\label{sec:orbit}
+For cylindrical and spherical collectors, radial convergence changes the momentum flux. We continue the steady kinetic solution until $D/L=0.90$, the operational limit for distinguishing a dip from the reservoir. For a strip or disc, the lower neighbouring conductor tilts the well. Iterating Poisson's equation with collisional ion trajectories gives the outflow across the edge and hence $\nul$ without a prescribed escape length.
+
+\section{Computational models and verification protocol}
+
+\label{sec:methods}
+\begin{table*}[t]
+\caption{Physical and numerical parameters of the particle simulations in the five geometries. Lengths and times of the radial code are normalised to $\lD$ and $\omega_{\mathrm{pe}}^{-1}$ of the reservoir plasma. The plane was also run in the radial code (plane I of table~\ref{tab:walls}: $\Tem/\Te=0.15$, 39\,999 ions, otherwise as the cylinder).}
+\label{tab:params}
+\centering\tabsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+ & Plane (A1--A10) & Cylinder J & Sphere K & Strip & Disc \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Plasma and emission}} \\
+Plasma density $n_0$ & $3.5\times10^{14}~\mathrm{m^{-3}}$ & 1 & 1 & $3.5\times10^{14}~\mathrm{m^{-3}}$ & $3.5\times10^{14}~\mathrm{m^{-3}}$ \\
+Electron temperature $\Te$ & 20~eV & 1 & 1 & 20~eV & 20~eV \\
+Debye length $\lD$ & 1.78~mm & 1 & 1 & 1.78~mm & 1.78~mm \\
+Ion species & H$^+$ & H$^+$ & H$^+$ & H$^+$ & H$^+$ \\
+Ion temperature $T_{\mathrm{i}}/\Te$ & 0.005 & 0.01 & 0.01 & 0.005 & 0.005 \\
+Emitted temperature $\Tem/\Te$ & 0.075--0.20 & 0.15 & 0.25 & 0.125 & 0.125 \\
+Emission & yield 1.4--2.2 & constant flux$^{a}$ & constant flux$^{a}$ & yield 2 & yield 2 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Gas, geometry and ion loss}} \\
+Ion collisions $\nui L/\cs$ & 1.5 (A8: 3.0) & 3.5 & 3.5 & 6.0 & 6.0 \\
+Gap $L$ & 50~mm & $30\,\lD$ & $30\,\lD$ & 50~mm & 50~mm \\
+Wall dimension & -- & $R=7\,\lD$ & $R=7\,\lD$ & half width 5~mm & radius 5; 4~mm \\
+Neighbouring conductor & none & none & none & $-0.5$ to $-40$~V$^{b}$ & $-40$; $-55$~V$^{b}$ \\
+Outer boundary & symmetry plane & reservoir & reservoir & symmetry plane & symmetry plane \\
+Loss of trapped ions & $\nul/\nui=0.08$--$0.70$ & $-7$\% per stage & $-7$\% per stage & lateral outflow & lateral outflow \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Numerics}} \\
+Cell size & 62.5~$\mu$m$^{c}$ & $0.05\,\lD$ (wall) & $0.05\,\lD$ (wall) & 125~$\mu$m & 125~$\mu$m \\
+Time step & 5~ps$^{c}$ & $0.05\,\omega_{\mathrm{pe}}^{-1}$ & $0.05\,\omega_{\mathrm{pe}}^{-1}$ & 8~ps & 8~ps \\
+Number of ions & 120 per cell$^{c}$ & 79\,999 & 142\,723 & 64 per cell & 64 per cell$^{d}$ \\
+Simulated time & 12~$\mu$s & 3000--5000 per stage$^{e}$ & 3000--5000 per stage$^{e}$ & 5--7~$\mu$s & 4--5~$\mu$s \\
+Averaging window & 6--12~$\mu$s & 2nd half of stage & 2nd half of stage & last 1--2~$\mu$s & last 1--2~$\mu$s \\
+Random seeds & 1701--1710 & $1740+i$ (stage $i$) & $1780+i$ (stage $i$) & 11, 41--44 & 31--33 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\raggedright
+$^{a}$ $n_0(\Te/m_{\mathrm{e}})^{1/2}$. $^{b}$ Potential relative to the emitter; exposed width 1.5~mm. $^{c}$ A6 and A9: 83.3~$\mu$m, 6.67~ps, 160 per cell. $^{d}$ At half the disc radius. $^{e}$ First stage 6000.
+\end{table*}
+
+Table~\ref{tab:params} specifies the particle-in-cell (PIC) calculations. The radial solver conserves angular momentum between collisions and iterates the electrostatic field at zero wall current, with a target rms change of $2\times10^{-4}\,\Te/e$. On the plane we evolve the Vlasov--Poisson equations in time so that the emitted electron stream can excite ion waves. For the radial descents a dip must satisfy $D/L<0.90$ for more than half the averaging window.
+
+We fixed the forecasts and tolerances before the corresponding particle runs and recorded their SHA-256 fingerprints. Each test retains its original score (table~\ref{tab:record}). A separate implementation by Codex used the written specification without access to the first code or sealed predictions. The disc specification disclosed the first particle result, making that comparison partly blind.
+
+\section{Results}
+\label{sec:results}
+\subsection{Plane and self-excited ion waves}
+\label{sec:plane}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.91\textwidth]{fig2_phase_diagram.pdf}
+\caption{(a) Wall potential scaled by $V_0=\Tem\ln\gamma/e$. The solid black curve is the outer-half average of equation~(\ref{eq:closed}) with sign reversed. Shading refers to that model. The dashed line continues the inverse solution. Bars give temporal standard deviations. The two Codex seeds at each of A4 and A9 nearly coincide. (b), (c) Kinetic limits and descending loss brackets at individual curvatures. Blue and green strips show the predicted inverse and dip-accessible regions at each sampled wall. The short black mark at zero curvature denotes the analytical limit 2. Plane I is intermittent, and its symbols show the last majority-dip stage and the next stage.}
+\label{fig:plane}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Ten planar settings: forecast of the time-dependent kinetic solver, particle simulation and closed form, equation~(\ref{eq:closed}). The standard deviation in time over the averaging window is given in brackets. The tolerance on $V$ is the larger of 0.4~V and 15\%; the one value outside it is set in bold.}
+\label{tab:plane}
+\centering\tabsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+ & $\Tem$ & $\gamma$ & $\nul/\nui$ & $\nui L/\cs$ & $C$ & Kinetic solver & Particle simulation & Closed form \\
+ & [eV] & & & & & $V$ [V] & $V$ [V] & $V$ [V] \\
+\midrule
+A1 & 1.5 & 2.0 & 0.50 & 1.5 & 21.6 & $-4.87$ & $-4.95$ (0.36) & $-1.97$ \\
+A2 & 2.0 & 1.6 & 0.35 & 1.5 & 16.8 & $-2.78$ & $-3.02$ (0.32) & $-1.43$ \\
+A3 & 2.0 & 2.2 & 0.25 & 1.5 & 7.1 & $-1.70$ & $-1.71$ (0.63) & $-0.87$ \\
+A4 & 3.0 & 1.6 & 0.60 & 1.5 & 19.1 & $-4.55$ & $-4.53$ (0.29) & $-2.42$ \\
+A5 & 3.0 & 2.2 & 0.70 & 1.5 & 13.3 & $-5.26$ & $-5.24$ (0.26) & $-2.91$ \\
+A6 & 4.0 & 2.0 & 0.50 & 1.5 & 8.1 & $-3.01$ & $-3.15$ (0.22) & $-1.89$ \\
+A7 & 1.5 & 1.4 & 0.15 & 1.5 & 13.4 & $-1.55$ & $\mathbf{-2.30}$ (0.38) & $-0.62$ \\
+A8 & 3.0 & 1.8 & 0.12 & 3.0 & 12.2 & $-2.51$ & $-2.57$ (0.14) & $-1.99$ \\
+A9 & 4.0 & 2.0 & 0.08 & 1.5 & 1.3 & $+3.40$ & $+3.13$ (0.16) & $+2.77$ \\
+A10 & 3.0 & 2.2 & 0.15 & 1.5 & 2.9 & $+2.61$ & $+2.37$ (0.16) & $+0.46$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The two vertical lines in figure~\ref{fig:plane}(a) separate two physical events. At $C=2$ the dip edge reaches the end of the gap. The wall remains above the mean plasma potential until the area of the profile above $\Vw$ in the outer half compensates the area below it. This occurs at $C=3.736$. In the intervening band a positive wall can support a dip. A10 illustrates why the distinction matters. Its wall is positive, but the saved particle record shows no open dip.
+
+At larger $C$ the particle points lie systematically below the friction curve. The emitted electron stream excites ion waves whose mean force increases the potential rise from the minimum. In the planar descent the wave contribution spans 0.043--$0.111\,\Te/e$, compared with 0.010--0.020 on the cylinder and at most 0.005 on the sphere. The steady calculation for plane I met only 1 of 8 stages and was withdrawn. The time-dependent calculation captures the additional rise. In table~\ref{tab:plane} both models give 10 of 10 signs, but the voltage tolerance is met in 9 of 10 cases by the time-dependent solver and 1 of 10 by the closed form.
+
+\subsection{Curvature and the loss of the dip}
+
+\label{sec:curved}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.89\textwidth]{fig3_curved_physics.pdf}
+\caption{Loss descents on cylinder J and sphere K, read from right to left. (a), (b) Floating potential. (c), (d) Dip width. Filled symbols denote stages with a distinct dip for more than half the averaging window. Open symbols include intermittent stages, with $D/L=1$ assigned when no dip is detected. Dashed lines mark the calculated limits. (e) Signed contributions to the potential rise in separate runs at $K=16$. Each column has its own scale. Red bars indicate cancellation of part of the rise.}
+\label{fig:curved}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Descents in ion loss at six walls ($L=30\,\lD$). $\Cend$ is the limit of the steady kinetic solver; the interval of loss gives the last $C$ at which the potential dip was present and the first at which it was absent. Agreement is quoted as the largest deviation (walls H, B, S) or the rms deviation (J, K) of $V$ in $\Te/e$ and of $D/L$.}
+\label{tab:walls}
+\centering\tabsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccclll@{}}
+\toprule
+Wall & $K$ & $R/L$ & $\Tem/\Te$ & $eV_0/\Te$ & $\Cend$ & Dip lost between $C$ & Runs & Agreement with the solver ($V$; $D/L$) \\
+\midrule
+Plane I & 12.25 & -- & 0.15 & 0.199 & 2.32 & intermittent below 5.4 & 1 & steady solver: 1 of 8 stages (section~\ref{sec:plane}) \\
+Cylinder H & 12.25 & 0.10 & 0.25 & 0.252 & 7.0 & 8.33 and 7.74 & 2 & 0.01; 0.015 (3 stages) \\
+Cylinder J & 12.25 & 0.233 & 0.15 & 0.155 & 4.24 & 8.08 and 7.52 & 1 & rms 0.010; 0.037 (14 of 15 stages) \\
+Sphere B & 9 & 0.33 & 0.20 & 0.193 & 7.2 & 8.28 and 7.70 & 2 & 0.02; 0.03 (1 stage) \\
+Sphere S & 16 & 0.17 & 0.20 & 0.179 & 7.7 & 12.19 and 11.33 & 2 & 0.04; 0.045 (10 stages) \\
+Sphere K & 12.25 & 0.233 & 0.25 & 0.242 & 9.55 & 10.83 and 10.07 & 1 & rms 0.011; 0.023 (18 of 18 stages) \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+At a given loss rate an inward ion stream accelerates as it converges. Figure~\ref{fig:curved}(e) shows the consequence for the potential. Radial pressure and inertia subtract $0.239$ and $0.368\,\Te/e$ in the two spherical runs. More loss is then required to sustain a given rise. The friction law meets the voltage and width tolerances together at only 4 of 15 cylindrical stages and none of 18 spherical stages.
+
+Read from right to left, the kinetic curves in figure~\ref{fig:curved}(a)--(d) show the dip widening as the wall potential rises. The voltage can cross zero while the minimum is still distinct from the reservoir. For sphere K, 18 of 18 scored stages meet both tolerances, with rms errors of $0.011\,\Te/e$ and 0.023 in $D/L$. Cylinder J meets 14 of 15, with errors of $0.010\,\Te/e$ and 0.037.
+
+The separation of the open circles from the blue limits in figure~\ref{fig:plane}(b),(c) measures how early the dip disappears. The predicted limits span 4.2--7.0 on cylinders and 7.2--9.6 on spheres (table~\ref{tab:walls}). No resting dip was found below $0.85\,\Cend$ on any of the six walls. Nevertheless, sphere S lost its dip 53\% above the limit in both seeds. Cylinder J lost it between $1.77$ and $1.91\,\Cend$, missing the prescribed upper bound of $1.8\,\Cend$. The combined descent test was inconclusive. These observations support a provisional floor and rule out identification of $\Cend$ with the switching point.
+
+\subsection{Coexistence and sensitivity to preparation}
+
+\label{sec:bist}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.93\textwidth]{fig4_bistability.pdf}
+\caption{Two preparations of a planar plasma with $\gamma=1.15$, $\Tem=5$~eV and $\nul=3\nui$. (a) Potential averaged over the final 4~$\mu$s. (b) Wall potential during the full evolution. Shading marks the reference region in (a) and averaging window in (b). The initial density perturbations were 1\% for the dip and 10\% for the inverse preparation.}
+\label{fig:pair}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Bistability. Final wall potential $V$ from a start with a potential dip and from a start in the inverse state. Plane: noise-free solver, $\Tem=5$~eV, $\nul=3\nui$, 8~$\mu$s. Sphere: particle simulations, $K=16$, $R/L=0.17$, $\Tem/\Te=0.2$.}
+\label{tab:bist}
+\centering\tabsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Setting & Start with dip & Inverse start \\
+\midrule
+Plane, $\gamma=1.20$ & not run & $+1.08$~V$^{a}$ \\
+Plane, $\gamma=1.15$ & $-10.76$~V & $+0.81$~V$^{a}$ \\
+Plane, $\gamma=1.10$ & $-10.26$~V & $+0.54$~V$^{b}$ \\
+Sphere, $C=18.6$ & $-0.072\,\Te/e$ & $+0.18\,\Te/e$ \\
+Sphere, $C=13.0$ & $-0.008\,\Te/e$ & $+0.18\,\Te/e$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\raggedright
+$^{a}$ After an initial ion density ripple of 10\%. $^{b}$ After a ripple of 1\%; a ripple of 10\% leads to $-10.26$~V.
+\end{table}
+
+Once the extended dip fills, the sink acting on bound ions has little population to remove. An inverse sheath can therefore persist even where a prepared dip sustains a large loss flux. Figure~\ref{fig:pair} shows this feedback at $\gamma=1.15$. The two solutions approach $-10.76$ and $+0.81$~V without particle noise. The separation persists throughout the final averaging interval.
+
+These pairs were identified retrospectively. Two incorrectly prepared starts led to refutation of the first noise-free forecast. The second was inconclusive. At $\gamma=1.10$ an initial density ripple of 1\% leaves the inverse state intact, whereas 10\% leads to the negative branch. The spherical pairs in table~\ref{tab:bist} establish the same sensitivity to history. Forecasts of the final branch after a loop, a fine descent and release from a solver state were all refuted.
+
+\subsection{Lateral escape at strips and discs}
+\label{sec:lateral}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.88\textwidth]{fig5_finite_electrodes.pdf}
+\caption{(a) Open and reflecting ion boundaries for the strip and disc. The strip continuations start at $t=0$. Diamonds mark independent strip means over the indicated windows on the second code's clock. (b) Strip means, full sampled voltage ranges and lateral loss over the windows in table~\ref{tab:zone}. Shading identifies sampled biases. The inset compares the 4~mm disc forecast (square), particle result (circle) and second code (diamond). (c) Strip histories and final averaging interval. (d) Mean potential over 3--5~$\mu$s. The heavy contour marks $\phi=\Vw$. At $x=0$ the strip ends at $y=5$~mm and the bias varies linearly across the grey joint to $y=6$~mm.}
+\label{fig:exit}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Lateral escape of trapped ions. Upper part: the same emitter with its lateral ion exit open and closed. Lower part: forecast and simulation of a disc not simulated before; brackets give the forecast with a second set of ion orbits and with half the cell size.}
+\label{tab:lateral}
+\centering\tabsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+$\Delta V=40$~V & Exit open & Exit closed \\
+\midrule
+Strip, half width 5~mm: $V$ [V] & $-14.5$ & $-0.3$ \\
+Strip: depth of the axial well [V] & 0.96 & 1.84 \\
+Disc, radius 5~mm: $V$ [V] & $-31.5$ & $-1.0$ \\
+\midrule
+Disc, 4~mm, $\Delta V=55$~V & Solver & Simulation \\
+\midrule
+$V$ [V] & $-44.47$ & $-44.77$ \\
+ & ($-44.36$, $-44.78$) & \\
+Lateral loss rate $/\nui$ & 2.09 (2.08, 2.17) & 2.13 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The field in figure~\ref{fig:exit}(d) provides an escape path that a normal profile alone cannot reveal. At $y=0$ the mean potential has a minimum of $-0.72$~V relative to the strip at $x=0.75$~mm. At this height the potential falls towards the neighbour as $y$ increases. An ion confined in the normal direction can follow this lateral gradient out of the well. Reflecting ions at the edge interrupts the flux while retaining the bias.
+
+In figure~\ref{fig:exit}(a) the matched strip runs share the initial state and seed. Closure raises the wall from $-14.5$ to $-0.3$~V. The axial well actually deepens from 0.96 to 1.84~V, measured from its lower rim. The independent code gives 0.94 and 2.61~V. The intervention removes the large voltage drop to the plasma while leaving local confinement intact. Two finer forecasts of the final state failed. The disc rises from $-31.5$ to $-1.0$~V with different seeds for the two paths and incomplete relaxation of the closed case (table~\ref{tab:lateral}).
+
+Transferring a strip escape length to a disc predicted $0.50$--$0.67\,\nui$ instead of $1.16\,\nui$. The disc confines ions predominantly in an annulus, shortening the escape path. For a new disc of radius 4~mm at 55~V, the self-consistent calculation predicted $-44.47$~V and $2.09\,\nui$. The particle calculation gave $-44.77$~V and $2.13\,\nui$, and the independent calculation gave $-44.81$~V and $2.26\,\nui$ (inset, figure~\ref{fig:exit}b). This comparison tests the open disc alone.
+
+\subsection{Oscillations during the strip transition}
+
+\label{sec:zone}
+
+\begin{table}[t]
+\caption{Strip of 10~mm width beside a neighbour lower by $\Delta V$. Averages over 5--7~$\mu$s (last row 3--5~$\mu$s). $x_{\mathrm{r}}$ is the distance at which the mean axial potential is back at the wall value.}
+\label{tab:zone}
+\centering\tabsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$\Delta V$ [V] & $V$ [V] & Time with $V>0$ & $\nul/\nui$ & $x_{\mathrm{r}}$ [mm] \\
+\midrule
+0.5 & $-0.07$ & 70\% & 0.000 & 25 \\
+3 & $-2.94$ & 25\% & 0.027 & 12 \\
+6 & $-5.11$ & 0 & 0.047 & 8 \\
+10 & $-8.28$ & 0 & 0.059 & 9 \\
+40 & $-14.5$ & 0 & 0.23 & 4 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Increasing the bias steepens the lateral gradient. In figure~\ref{fig:exit}(b) the loss per trapped ion increases while the mean wall potential falls. Averages obscure the behaviour at 3~V. The trace in panel (c) repeatedly crosses the plasma potential and spends 25\% of the last 2~$\mu$s above it (table~\ref{tab:zone}). The proposed switch between 0.5 and 3~V was therefore inconclusive.
+
+At 6 and 10~V the wall stays negative over the observation window as ions accumulate and drain away. Only 10~V was forecast. Its mean is $-8.28$~V and no half-microsecond average exceeds zero. The loss of $0.0588\,\nui$ falls below the estimated $0.09$--$0.13\,\nui$. The 6--10~V range describes one strip and one seed per bias over 7~$\mu$s.
+
+\subsection{Independent kinetic verification}
+
+\label{sec:verif}
+\begin{table*}[t]
+\caption{Verification by a second, separately written particle code. Radial tests required a dip during more than half the observation interval for each seed. First campaign: five of seven points within tolerance. The second campaign met all four tests on new walls. $V$ in volts for plane, strip and disc and in $\Te/e$ for cylinder and sphere; two values belong to two random seeds.}
+\label{tab:verif}
+\centering\tabsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllllc@{}}
+\toprule
+Point & Quantity & Tolerance & Forecast & Second code & Within \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{First campaign}} \\
+P1a, plane (A4) & $V$ & $\pm0.6825$ & $-4.55$ & $-4.53$, $-4.55$ & yes \\
+P1b, plane (A9) & $V$ & $\pm0.51$ & $+3.40$ & $+3.15$, $+3.19$ & yes \\
+P2, cylinder J, $C=8.7$ & $V$; $D/L$ & $\pm0.04$; $\pm0.06$ & $-0.0492$; 0.661 & $-0.079$, $-0.090$; 0.519, 0.594 & no \\
+P3, sphere K, $C=16.7$ & $V$; $D/L$ & $\pm0.04$; $\pm0.06$ & $-0.0552$; 0.748 & $-0.156$, $-0.154$; 0.749, 0.750 & no \\
+P4, disc 4~mm, 55~V & $V$; $\nul/\nui$ & $\pm4$; $\pm15\%$ & $-44.47$; 2.09 & $-44.81$; 2.26 & yes \\
+P5a, strip, exit open & $V$ & $<-8$, dip kept & negative & $-14.16$ & yes \\
+P5b, strip, exit closed & $V$ & $>-3$ & near zero & $-0.35$ & yes \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Second campaign}} \\
+P2v2, cylinder, $R=6\,\lD$ & $V$; $D/L$ & $\pm0.04$; $\pm0.06$ & $-0.1737$; 0.577 & $-0.1788$, $-0.1764$; 0.546, 0.560 & yes \\
+P3v2, sphere, $R=8\,\lD$ & $V$; $D/L$ & $\pm0.04$; $\pm0.06$ & $-0.1713$; 0.588 & $-0.1695$, $-0.1693$; 0.580, 0.582 & yes \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\textwidth]{fig6_cross_code.pdf}
+\caption{Sealed radial profiles and independent particle calculations with 80\,000 ions. (a) Cylinder at $C=15.5$. (b) Sphere at $C=22.4$. Symbols show the wall and every sixteenth interior point for each seed. Shading marks the volume-weighted reference region. (c), (d) Particle potential minus interpolated solver potential. The quoted errors apply at the wall. The largest deviations near the reservoir occur within $0.3\,\lD$ of the boundary.}
+\label{fig:profiles}
+\end{figure*}
+
+Campaign 1 met 5/7 forecasts in three of five geometries (table~\ref{tab:verif}). The independent planar values reproduce both signs in figure~\ref{fig:plane}(a). The strip moved from $-14.16$ to $-0.35$~V. Both curved tests failed. Cylinder J missed the voltage by 0.030 and $0.041\,\Te/e$ and the width by 0.142 and 0.067 against a tolerance of 0.06. Sphere K missed the voltage by 0.101 and $0.099\,\Te/e$ against $0.04\,\Te/e$.
+
+The first specification allowed two readings of the outer half. Weighting the outer half of the radial interval by volume differs from selecting half the volume. Re-evaluation of saved profiles shifts the sphere voltage by $-0.108\,\Te/e$ and the cylinder voltage by $-0.034\,\Te/e$ with scatter $0.030\,\Te/e$. The cylindrical width is independent of the voltage reference and remains unexplained. The original scores stand.
+
+Campaign 2 fixed the reference at $r\ge R+L/2$. Figure~\ref{fig:profiles} compares the sealed profiles with the second code at two new radii. The curves nearly coincide through the minima. The residual panels resolve both the difference near the dip edge and a narrow reservoir feature. All four runs passed (4/4). The wall errors were 0.0051 and $0.0027\,\Te/e$ on the cylinder and 0.0017 and $0.0019\,\Te/e$ on the sphere. The respective width errors were 0.031 and 0.017, and 0.008 and 0.006.
+
+The external audit covered the first comparison and its consistency, excluding source code and literature. Confirmation extends to the planar points P1a and P1b, the strip voltage intervention and the partly blind disc point. The new radial states are independently reproduced and await external audit. Neither radial test measures the floor.
+
+\section{Comparison with published studies}
+\label{sec:lit}
+
+The planar filling result of Campanell and Umansky \cite{CU,JC19} follows at $C=0$ for positive $V_0$. An equipotential surrounding wall \cite{JC21} also blocks steady lateral escape, but the combined collector can have insufficient emission for positive $V_0$. Previous trapped-ion balances \cite{FH,Ba,KR} describe capture from the gas. Here friction limits resupply. The current through a biased cathode \cite{IC} and hysteresis in a filament discharge \cite{SC} involve different electrical boundary conditions. The gradual probe transition of J\'ilek \textit{et al} \cite{Ji} lacks a measured loss rate. For the argon probe \cite{MC} no steady state was obtained at the printed ionisation rate. Neither probe provides a quantitative test of the floor.
+
+\section{Range of validity and open questions}
+
+\label{sec:disc}
+
+Table~\ref{tab:regimes} distinguishes admissible states from the path by which a wall reaches them. The model assumes an unmagnetised plasma, $T_{\mathrm{i}}\ll\Te$, constant collision frequency and either constant emission or emission proportional to incident flux. For $V_0\le0$ the ratio is undefined. No separate classifier was tested there. The planar forecasts become unreliable below $eV_0\simeq0.03\,\Te$. Waves alone can sustain a negative wall at $\Tem/\Te=0.05$ and near yield 1.2 for $\Tem/\Te=0.125$. Such states lie outside the friction criterion.
+
+The radial calculations prescribe loss. Only the finite emitters resolve the exit, with one seed per configuration. Finite records leave the branch lifetimes, the upper boundary of coexistence and the long-time stability of the strip unresolved.
+
+For the curved walls, forecast states at large $C$ had been iterated only to $(1$--$2)\times10^{-3}\,\Te/e$. When they were solved again to the strict tolerance, $V$ changed by at most $0.02\,\Te/e$ and the rms errors became 0.008--$0.010\,\Te/e$ for the sphere, with 18 of 18 stages, and 0.014--$0.015\,\Te/e$ for the cylinder, with 13--14 of 15; the limit of sphere K rises from 9.55 to at most 10.3.
+
+\section{Conclusion}
+\label{sec:concl}
+
+The limiting ion balance separates the onset of a potential dip from the reversal of the wall voltage. In the planar friction model the first occurs at $C=2$ and the second at $C=3.736$. Ion waves determine much of the additional planar voltage drop. Radial convergence instead raises the loss required to maintain the dip. At a finite emitter the neighbouring conductor controls that loss through the lateral field. \newpage The resulting criterion restricts the accessible sheaths, while the coexisting solutions show why a forecast of the final branch requires information about the preparation.
+
+\section*{Acknowledgments}
+The author defined the research scope, physical objectives, and verification standards (forecasts locked with SHA-256 fingerprints before execution, causal knock-out controls, adversarial auditing, and independent second-code replication), directed the research program, provided primary literature, and decided on major modeling and manuscript revisions. Under the author's direction, AI research and coding agents (Claude Code, Codex, and Antigravity) executed the literature retrieval, analytical calculations, solver implementation, particle simulations, independent second-code verification, figure generation, and manuscript drafting. The author takes full responsibility for the scientific content and integrity of the work.
+
+\section*{Data availability}
+Configurations, random seeds, forecasts with their fingerprints, solver and simulation outputs and the scripts that produce all figures are kept in the project repository and will be made available with the publication.
+
+\section*{Note on sources}
+References \cite{HW} and \cite{FH} are cited after \cite{JC19} and \cite{Ba}, respectively, and \cite{SC} after its abstract. The remaining works were consulted directly, \cite{JC19}, \cite{JC21}, \cite{IC} and \cite{KR} in the versions deposited with OSTI and \cite{Ba} as arXiv:1911.06424.
+
+\onecolumn
+\begin{multicols}{2}\raggedcolumns\interlinepenalty=10000
+
+\begin{thebibliography}{11}
+\fontsize{8.4}{10.4}\selectfont\setlength{\itemsep}{2pt}\interlinepenalty=10000
+\bibitem{HW} Hobbs G D and Wesson J A 1967 Heat flow through a Langmuir sheath in the presence of electron emission \textit{Plasma Phys.} \textbf{9} 85--87. \url{https://doi.org/10.1088/0032-1028/9/1/410}
+\bibitem{CU} Campanell M D and Umansky M V 2016 Strongly emitting surfaces unable to float below plasma potential \textit{Phys. Rev. Lett.} \textbf{116} 085003. \url{https://doi.org/10.1103/PhysRevLett.116.085003}
+\bibitem{JC19} Johnson G R and Campanell M D 2019 Analysis of the transition time between the space-charge-limited and inverse regimes \textit{Plasma Phys. Rep.} \textbf{45} 69--85. \url{https://doi.org/10.1134/S1063780X19010033}
+\bibitem{JC21} Johnson G R and Campanell M D 2021 Effects of emitting surfaces and trapped ions on the sheath physics and current flow in multidimensional plasma systems \textit{Plasma Sources Sci. Technol.} \textbf{30} 015003. \url{https://doi.org/10.1088/1361-6595/abcc7b}
+\bibitem{IC} Idema Z L and Campanell M D 2026 Theory of the thermionic current beyond the traditional space charge limit enabled by trapped ions in the virtual cathode \textit{Phys. Plasmas} \textbf{33} 070901. \url{https://doi.org/10.1063/5.0335982}
+\bibitem{MC} Morales Crespo R, Mu\~noz Serrano E and Sim\'on Lora M 2026 Transition from the space-charge-limited regime to the inverse sheath regime in a thermionic emissive probe \textit{Plasma} \textbf{9} 29. \url{https://doi.org/10.3390/plasma9030029}
+\bibitem{Ji} J\'ilek Z, \v{C}aloud J, Zik\'an P, Obrusn\'ik A and Trunec D 2022 PIC/MC calculation of current--voltage characteristic of emissive probe \textit{Plasma Sources Sci. Technol.} \textbf{31} 035014. \url{https://doi.org/10.1088/1361-6595/ac3342}
+\bibitem{Ba} Baalrud S D, Scheiner B, Yee B T, Hopkins M M and Barnat E 2020 Interaction of biased electrodes and plasmas: sheaths, double layers, and fireballs \textit{Plasma Sources Sci. Technol.} \textbf{29} 053001. \url{https://doi.org/10.1088/1361-6595/ab8177}
+\bibitem{SC} Sengupta M and Campanell M 2025 Sheath transitions in a cylindrical filament discharge: axisymmetric 1D3V PIC-MCC simulations \textit{J. Appl. Phys.} \textbf{137} 173304. \url{https://doi.org/10.1063/5.0253368}
+\bibitem{FH} Forest C and Hershkowitz N 1986 Steady-state ion pumping of a potential dip near an electron collecting anode \textit{J. Appl. Phys.} \textbf{60} 1295--1299. \url{https://doi.org/10.1063/1.337299}
+\bibitem{KR} Kraus B F and Raitses Y 2018 Floating potential of emitting surfaces in plasmas with respect to the space potential \textit{Phys. Plasmas} \textbf{25} 030701. \url{https://doi.org/10.1063/1.5018335}
+\end{thebibliography}
+
+\end{multicols}
+\section*{Appendix. Pre-registered forecast record}
+{\small\noindent The planar test required at least 9 of 10 signs and 8 of 10 voltages within tolerance. The descent test required simultaneous agreement within $0.04\,\Te/e$ and 0.06 in $D/L$ at a minimum of 80\% of qualifying stages after the first. Its other criteria were absence of a resting dip below $0.85\,\Cend$ and survival down to $1.8\,\Cend$. The independent comparisons retain their original scores in table~\ref{tab:verif}.
+
+The independent seeds were 1801 and 1802 for each plane, 1821 and 1822 for J, 1831 and 1832 for K, 1841 for the disc and 1851 for both strip runs. The second campaign used 1921 and 1922 for the cylinder and 1931 and 1932 for the sphere. The specification disclosed the first strip and disc results. The disc loss tolerance was $0.3135\,\nui$.\par}
+\medskip
+\noindent\begin{minipage}{\textwidth}
+
+\captionsetup{hypcap=false}\captionof{table}{Record of all forecasts fixed before the corresponding simulations, with their outcome under the criteria set in advance.}
+\label{tab:record}
+\centering\fontsize{9}{11.2}\selectfont\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Subject & Forecast & Outcome \\
+\midrule
+Friction law, curved walls & thresholds from friction alone (three tests) & missed in all three; law abandoned \\
+Sphere, sudden steps & states at $C=18.6$, 13.0 and 7.5 & missed: 2 of 3 states; the dip at 13.0 was lost after the loss was halved at once \\
+Sphere, small steps & state at $C=13$ reached in small steps & met: $V=-0.034$, $-0.027$, $-0.008\,\Te/e$ \\
+Branch, four walls, loop & final state after a closed path in $C$ & refuted: 9 of 16 states \\
+Branch, four times the ions & spontaneous transitions are caused by particle noise & not decided: 2 states kept, 2 left \\
+Branch, four walls, fine steps & final state after a descent & refuted: 4 of 9 states \\
+Branch, start from the solver & solver states persist after release & refuted: 1 of 8 states kept \\
+End of the dip, three walls & dip lost within $-10$ to $+25\%$ of $\Cend$ & met by its rule: 2 of 3 walls (H, B) \\
+End, repeated with new seeds & the same & H ($+15\%$) and B ($+11\%$) repeated; S without a dip at the start, void \\
+End, sphere S, two seeds & the same & missed: dip lost 53\% above $\Cend$ in both \\
+Plane I, cylinder J, sphere K & $V$ and $D/L$ along the descent; floor; end below $1.8\,\Cend$ & K: all met. J: all but the end (1.77--1.91). I: steady solver fails. As a whole not decided \\
+Plane A1--A10 & sign and value of $V$ & met: 10 of 10 signs, 9 of 10 values \\
+Strip, exit closed & $V$ rises to the plasma potential & met; two finer criteria on the final state missed \\
+Disc, exit closed & the same; loss from an effective length & rise met; loss 1.16 against 0.50--0.67, refuted \\
+Disc, 4~mm, 55~V & $V$, loss rate, dip on the axis & met \\
+Strip, $\Delta V=0.5$ and 3~V & dip lost at 0.5~V, kept at 3~V & not decided: met at 0.5~V, missed at 3~V \\
+Strip, $\Delta V=10$~V & wall stays below the plasma & met; loss 0.0588 against 0.09--0.13 \\
+Plane, 5~eV, noise-free & persistence of the inverse state (two tests) & refuted (starts wrongly prepared); not decided \\
+Campaign 1 & seven points & 5/7 passed (table~\ref{tab:verif}) \\
+Campaign 2 & two walls, two seeds each & 4/4 passed (table~\ref{tab:verif}) \\
+\bottomrule
+\end{tabular*}
+
+\end{minipage}
+\end{document}

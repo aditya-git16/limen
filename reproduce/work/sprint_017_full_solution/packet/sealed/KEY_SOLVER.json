@@ -1,0 +1,41 @@
+{
+ "P1 plane": {
+  "C": 4.356,
+  "nu_loss_start": 0.00039828,
+  "nu_loss_target": 0.00019276,
+  "V": -0.0401,
+  "D_over_L": 0.681
+ },
+ "P2 cylinder": {
+  "C": 8.689,
+  "nu_loss_start": 0.00082683,
+  "nu_loss_target": 0.00029935,
+  "V": -0.0492,
+  "D_over_L": 0.661
+ },
+ "P3 sphere": {
+  "C": 16.744,
+  "nu_loss_start": 0.002148,
+  "nu_loss_target": 0.00089914,
+  "V": -0.0552,
+  "D_over_L": 0.748
+ },
+ "P4 disc": {
+  "V": -44.47,
+  "V_other": [
+   -44.36,
+   -44.78
+  ],
+  "loss": 2.09,
+  "loss_other": [
+   2.08,
+   2.17
+  ],
+  "source": "s5_disc/FORECAST_DISC2.md"
+ },
+ "P5 strip": {
+  "open": "V below -8 V, dip stays",
+  "closed": "V above -3 V",
+  "source": "s2_strip/FORECAST_REFL.md"
+ }
+}

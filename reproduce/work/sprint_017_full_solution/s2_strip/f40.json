@@ -1,0 +1,1 @@
+{"argv": ["f40", "10", "scl", "6", "side=1.5", "g=2", "nui=4", "vset=-40", "seed=11", "from=/path/to/limen/work/sprint_016_complete_solution/track12_strip_delay/r40_end.npz", "refl=2"], "dt": 8e-12, "h": 0.000125, "seed": 11, "us": 6.0}

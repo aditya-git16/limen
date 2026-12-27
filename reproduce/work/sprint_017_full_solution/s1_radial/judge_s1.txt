@@ -1,0 +1,4 @@
+S1: share with dip 1.00 | V in forecast state -0.072 (solver -0.060) | D/L 0.68 (solver 0.702) | plain mean V -0.072 | worst guard 0.90 of limit | state right
+S2: share with dip 0.00 | V in forecast state +nan (solver -0.003) | D/L nan (solver 0.79) | plain mean V +0.180 | worst guard 0.90 of limit | state WRONG
+S3: share with dip 0.00 | V in forecast state +0.179 (solver +0.196) | D/L nan (solver None) | plain mean V +0.179 | worst guard 0.90 of limit | state right
+states 2 of 3, marks 5 of 8: MISSED

@@ -1,0 +1,8 @@
+H1: no valid run ()
+H:  | dip lost between C 10.35 and None | solver 7.0 | never lost | rested below 0.85 C_end: False
+B1: no valid run ()
+B:  | dip lost between C 8.90 and None | solver 7.2 | never lost | rested below 0.85 C_end: False
+S1: no valid run ()
+S:  | dip lost between C 13.00 and None | solver 7.7 | never lost | rested below 0.85 C_end: False
+stage = C:share with dip/V/D over L
+VERDICT: INCOMPLETE

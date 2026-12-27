@@ -1,0 +1,10 @@
+AL: forecast state 0.00 of the time | V +nan (solver +0.025) MISS | D/L nan (0.82) MISS | guard 0.90 | state WRONG
+DU: forecast state 0.00 of the time | V +nan (solver -0.037) MISS | D/L nan (0.75) MISS | guard 0.90 | state WRONG
+DL: forecast state 0.00 of the time | V +nan (solver +0.008) MISS | D/L nan (0.81) MISS | guard 0.90 | state WRONG
+GU: forecast state 0.00 of the time | V +nan (solver -0.027) MISS | D/L nan (0.75) MISS | guard 0.90 | state WRONG
+GL: forecast state 0.00 of the time | V +nan (solver +0.010) MISS | D/L nan (0.83) MISS | guard 0.90 | state WRONG
+HU: forecast state 1.00 of the time | V -0.018 (solver -0.044) ok | D/L 0.77 (0.74) ok | guard 0.90 | state right
+HL: forecast state 1.00 of the time | V +0.015 (solver +0.007) ok | D/L 0.81 (0.8) ok | guard 0.90 | state right
+GW: forecast state 1.00 of the time | V +0.137 (solver +0.146) ok | D/L 1.00 (None) - | guard 0.90 | state right
+HW: forecast state 1.00 of the time | V +0.244 (solver +0.252) ok | D/L 1.00 (None) - | guard 0.90 | state right
+states 4 of 9, marks 10 of 25: REFUTED

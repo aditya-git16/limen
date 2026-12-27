@@ -1,0 +1,5 @@
+X_D: start state dip left at t 500 | while it lasted V +nan D/L nan | guard 0.90 | V at 0:+0.19 4:+0.20 8:+0.20 12:+0.20 16:+0.20 20:+0.20 24:+0.20 28:+0.20
+X_B: start state dip left at t inf | while it lasted V +0.012 D/L 0.82 | guard 0.90 | V at 0:+0.00 4:+0.02 8:+0.01 12:+0.01 16:+0.00 20:+0.01 24:+0.02 28:+0.01
+X_A: start state no dip left at t inf | while it lasted V +0.206 D/L 1.00 | guard 0.90 | V at 0:+0.22 4:+0.16 8:+0.22 12:+0.23 16:+0.23 20:+0.23 24:+0.22 28:+0.22
+X_C: start state no dip left at t 6500 | while it lasted V +0.101 D/L 0.98 | guard 0.90 | V at 0:+0.12 4:+0.11 8:-0.09 12:+0.11 16:-0.01 20:+0.04 24:+0.11 28:+0.08
+kept to 16000: 2, left before 12000: 2: NOT DECIDED

@@ -1,0 +1,4 @@
+E1: V last 0.2 us +1.081, last 4 us +1.081 (V0 1.096), lowest 0.2-us mean +1.076, lowest V +1.072, loss taken (leak) max 0, gate open max 0.00 mm, dx/cold 0.19, wp dt 0.16: stays
+E2: V last 0.2 us -10.763, last 4 us -10.763 (V0 0.84), lowest 0.2-us mean -11.502, lowest V -11.636, loss taken (leak) max 0.993, gate open max 10.60 mm, dx/cold 0.17, wp dt 0.15: falls
+E3: V last 0.2 us -10.257, last 4 us -10.257 (V0 0.6), lowest 0.2-us mean -10.950, lowest V -11.082, loss taken (leak) max 0.782, gate open max 8.28 mm, dx/cold 0.16, wp dt 0.15: falls
+VERDICT: REFUTED

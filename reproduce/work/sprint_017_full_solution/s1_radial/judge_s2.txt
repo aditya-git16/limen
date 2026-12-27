@@ -1,0 +1,4 @@
+G1: t to 6000, share with dip 1.00 | V in dip phase -0.034 D/L 0.73 | plain mean V -0.034 | worst guard 0.90 of limit
+G2: t to 6000, share with dip 1.00 | V in dip phase -0.027 D/L 0.74 | plain mean V -0.027 | worst guard 0.90 of limit
+G3: t to 24000, share with dip 1.00 | V in dip phase -0.008 D/L 0.78 | plain mean V -0.008 | worst guard 0.90 of limit
+VERDICT: PASS

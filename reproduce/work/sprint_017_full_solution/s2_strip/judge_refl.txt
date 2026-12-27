@@ -1,0 +1,5 @@
+f40: V -0.29 sd 0.85 | top beyond 1 mm +0.95 V | past the edge per held ion and nu_i 0.000 | half-us means -14.7 -12.7 -8.3 -5.0 -8.4 -5.3 -0.6 -0.2 -0.0 -1.6 -1.1 +0.5 | emitted density 3.80 of 6.32 | resid 9.4e-10
+c40: V -14.46 sd 0.67 | top beyond 1 mm +15.73 V | past the edge per held ion and nu_i 0.212 | half-us means -14.8 -14.4 -14.0 -14.9 | emitted density 2.46 of 6.32 | resid 1.6e-10
+slope of f40 over 4 to 6 us +0.40 V/us
+marks M1 to M4: True True False False
+VERDICT: CAUSE SHOWN

@@ -1,0 +1,4 @@
+d55: V -44.77 (sd 0.05) loss 2.133 dip inner 1 mm 0.023 V | half-us V -33.3 -41.8 -44.1 -44.6 -44.7 -44.8 -44.8 -44.8 | held sd 1.7% | emitted density 1.31 of 6.32
+solver: V -44.47 loss 2.09
+marks G1 to G3: True True True
+VERDICT: PASS

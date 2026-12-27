@@ -1,0 +1,6 @@
+J forecast curve: rms V 0.0106 D 0.0374, inside 13 of 15
+  std rms V 0.0148 D 0.0374, inside 13 of 15 | largest dV 0.029 dD 0.081
+  fine rms V 0.0144 D 0.0361, inside 14 of 15 | largest dV 0.031 dD 0.082
+K forecast curve: rms V 0.0109 D 0.0249, inside 18 of 18
+  std rms V 0.0078 D 0.0167, inside 18 of 18 | largest dV 0.016 dD 0.034
+  fine rms V 0.0096 D 0.0165, inside 18 of 18 | largest dV 0.016 dD 0.028

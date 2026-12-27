@@ -1,0 +1,4 @@
+exit open r40: 4 to 5 us, 10 frames, depth 0.96 V (sd 0.21); depth of the mean profile 0.74 V
+exit open c40: 1 to 2 us, 10 frames, depth 0.96 V (sd 0.20); depth of the mean profile 0.75 V
+exit closed f40: 5 to 6 us, 10 frames, depth 1.84 V (sd 0.33); depth of the mean profile 1.42 V
+Codex 018: open 0.94 V, closed 2.61 V (last microsecond, 20 ns mean)

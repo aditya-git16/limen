@@ -1,0 +1,4 @@
+d40: V -31.48 sd 0.05 slope +0.01 V/us top +33.07 | loss past the rim 1.161 (by us 1.16 1.16 1.16) | emitted density 1.56 of 6.32 | half-us V -25.7 -29.2 -30.6 -31.2 -31.4 -31.4 -31.5 -31.5 -31.5 -31.5
+d40m: V -0.99 sd 0.71 slope +4.77 V/us top +2.16 | loss past the rim 0.000 (by us 0.00 0.00 0.00) | emitted density 3.77 of 6.32 | half-us V -23.4 -19.2 -13.3 -10.5 -8.8 -4.5 -7.5 -6.1 -1.1 -0.8
+marks D1 to D3: True False True
+VERDICT: SIDE-LOSS LAW REFUTED

@@ -1,0 +1,11 @@
+J C 22.3 run -0.269/0.42 solver -0.266/0.44 friction law -0.194/0.34
+J C 16.7 run -0.190/0.48 solver -0.185/0.50 friction law -0.149/0.40
+J C 12.5 run -0.113/0.59 solver -0.114/0.57 friction law -0.107/0.47
+J C 9.3 run -0.064/0.56 solver -0.061/0.64 friction law -0.069/0.55
+J stages 15 | solver inside 13 rms 0.011 0.037 | friction law inside 4 rms 0.040 0.076
+K C 37.2 run -0.347/0.53 solver -0.346/0.49 friction law -0.299/0.29
+K C 27.8 run -0.225/0.62 solver -0.239/0.59 friction law -0.243/0.35
+K C 20.8 run -0.106/0.71 solver -0.121/0.70 friction law -0.190/0.41
+K C 15.6 run -0.028/0.78 solver -0.035/0.77 friction law -0.140/0.48
+K C 11.6 run +0.040/0.86 solver +0.034/0.85 friction law -0.089/0.57
+K stages 18 | solver inside 18 rms 0.011 0.025 | friction law inside 0 rms 0.087 0.282

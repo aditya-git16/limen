@@ -1,0 +1,9 @@
+run | neighbour below strip | window us | plasma (outer half) - wall | minimum of the mean profile, at mm | mean profile back at wall level at mm | momentary: share of frames with a minimum below -0.5 V that closes inside 25 mm
+r00.npz | 0 | 3-5 (20 frames) | +1.43 | -0.89 at 13.75 | 24.4 | 0.35
+r00b.npz | 0 | 8-10 (20 frames) | -0.79 | -0.87 at 11.12 | never | 0.30
+a05.npz | 0.5 | 5-7 (20 frames) | +0.07 | -0.86 at 0.50 | 25.0 | 0.60
+a3.npz | 3 | 5-7 (20 frames) | +2.94 | -0.81 at 0.50 | 12.0 | 0.55
+a6.npz | 6 | 5-7 (20 frames) | +5.11 | -0.79 at 0.50 | 8.1 | 0.90
+a10.npz | 10 | 5-7 (20 frames) | +8.28 | -0.77 at 1.25 | 9.4 | 1.00
+r40.npz | 40 | 3-5 (20 frames) | +14.47 | -0.72 at 0.75 | 4.1 | 1.00
+f40.npz | 40, exit closed | 4-6 (20 frames) | +0.53 | -1.31 at 0.62 | 27.6 | 0.55

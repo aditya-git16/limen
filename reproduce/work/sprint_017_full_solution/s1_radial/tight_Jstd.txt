@@ -1,0 +1,14 @@
+J std V0 0.1550
+J std C  24.00 | file V -0.2882 D/L 0.422 flag 0 | again V -0.2713 D/L 0.419 err 1.9e-04 ok | dV +0.0169 dD -0.004 | 30s
+J std C  20.64 | file V -0.2444 D/L 0.459 flag 0 | again V -0.2319 D/L 0.452 err 2.0e-04 ok | dV +0.0126 dD -0.007 | 44s
+J std C  17.75 | file V -0.2016 D/L 0.475 flag 0 | again V -0.1938 D/L 0.488 err 2.0e-04 ok | dV +0.0078 dD +0.013 | 59s
+J std C  15.27 | file V -0.1628 D/L 0.525 flag 0 | again V -0.1578 D/L 0.521 err 1.9e-04 ok | dV +0.0050 dD -0.004 | 68s
+J std C  13.13 | file V -0.1247 D/L 0.555 flag 0 | again V -0.1227 D/L 0.554 err 1.9e-04 ok | dV +0.0020 dD -0.001 | 81s
+J std C  11.29 | file V -0.0939 D/L 0.592 flag 0 | again V -0.0917 D/L 0.594 err 2.0e-04 ok | dV +0.0021 dD +0.002 | 86s
+J std C   9.71 | file V -0.0676 D/L 0.630 flag 1 | again V -0.0671 D/L 0.628 err 2.0e-04 ok | dV +0.0005 dD -0.003 | 92s
+J std C   8.35 | file V -0.0431 D/L 0.671 flag 1 | again V -0.0425 D/L 0.672 err 1.8e-04 ok | dV +0.0006 dD +0.001 | 94s
+J std C   7.18 | file V -0.0217 D/L 0.717 flag 1 | again V -0.0222 D/L 0.716 err 1.9e-04 ok | dV -0.0005 dD -0.002 | 97s
+J std C   6.18 | file V -0.0023 D/L 0.764 flag 1 | again V -0.0026 D/L 0.763 err 1.2e-04 ok | dV -0.0003 dD -0.000 | 98s
+J std C   5.31 | file V +0.0154 D/L 0.815 flag 1 | again V +0.0152 D/L 0.813 err 1.0e-04 ok | dV -0.0002 dD -0.001 | 99s
+J std C   4.57 | file V +0.0316 D/L 0.868 flag 1 | again V +0.0317 D/L 0.869 err 9.0e-05 ok | dV +0.0001 dD +0.001 | 100s
+J std C   4.24 | file V +0.0394 D/L 0.896 flag 1 | again V +0.0395 D/L 0.897 err 6.5e-05 ok | dV +0.0000 dD +0.000 | 101s
