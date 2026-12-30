@@ -1,0 +1,210 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-1760",
+  "models": [
+    "Claude Opus 5.6; GPT-6.3 Astra (medium)"
+  ],
+  "harness": "Claude Code; Codex CLI",
+  "started": "2026-12-22T00:12:32Z",
+  "ended": "2026-12-27T23:30:45Z",
+  "events": 33794,
+  "events_with_time": 22380,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Early exploratory cycle sub-sessions, Claude subagent logs, and interactive Antigravity steering/career conversations omitted; full primary research sessions (Claude Code) and independent second-code verification/redesign sessions (Codex) from 2026-12-22 to 2026-12-28 are included.",
+    "Base64-encoded image/PDF payloads (289 events) removed and very long tool outputs >12 KB shortened (1166 events total marked truncated:true) to fit GitHub file limits while preserving all messages, timestamps, commands, derivations, and results."
+  ],
+  "removed": {
+    "home directory": 14160,
+    "email": 308
+  },
+  "sources": [
+    {
+      "file": "2a0ce448-b632-420d-bb88-57f907db67b5.jsonl",
+      "sha256": "8f84054e5d4c63b5c03c7c62c485e4d9e9c84b3f72807b1ccc06617193f0787d",
+      "records": 77
+    },
+    {
+      "file": "4c7c9f05-d79d-4661-95f4-41a2382aef8b.jsonl",
+      "sha256": "57faa596b15ae94530754375dc7571d2639445a8be6907581e7e0e03d0c0d23a",
+      "records": 6058
+    },
+    {
+      "file": "54d5fa07-1d18-452f-bde3-55077c669d77.jsonl",
+      "sha256": "77dc34a5ba32e69bbf6a2649711e6beabd672669b8653a8f042d1937e126f61f",
+      "records": 8957
+    },
+    {
+      "file": "58aa6ba3-ea57-496e-adfb-224fe4c8c67a.jsonl",
+      "sha256": "288b84865081dca62788d8a8803449e219f5f83ddd55cb7b8cf20bf572ce7776",
+      "records": 401
+    },
+    {
+      "file": "bd1268bc-9014-440a-a986-b3b4ed128764.jsonl",
+      "sha256": "d97c3d7f99ee0761d5f5a384844398da1404ca2dc07c33383c287ed8d64e09f7",
+      "records": 14010
+    },
+    {
+      "file": "c4bdabee-571c-4212-a083-b05e604d93c7.jsonl",
+      "sha256": "38fa7ce372bbae95ae7c22c996bb3123315361acb60ee766e42419b20ebb2e76",
+      "records": 587
+    },
+    {
+      "file": "rollout-2026-12-23T05-02-00-01a2a018-f6b1-7131-b569-04514df052a3.jsonl",
+      "sha256": "43380f7349daece4195dc13f40f763a280eceab5c06d5893af7fcdd3290b94c1",
+      "records": 43
+    },
+    {
+      "file": "rollout-2026-12-23T06-22-04-01a2a062-44b6-7ae1-a5f7-6f3502ab399a.jsonl",
+      "sha256": "1ca886a251b4c27a508779ef9cb6209ba93168c970e8c10452622977d7be4946",
+      "records": 38
+    },
+    {
+      "file": "rollout-2026-12-23T08-27-22-01a2a0d4-fddc-77b1-9d6d-a66264b05e11.jsonl",
+      "sha256": "1169a674de62ab930b4e81ab5a34e81c0e23bf3b571e77de82c3265b23c338d9",
+      "records": 61
+    },
+    {
+      "file": "rollout-2026-12-23T15-49-43-01a2a269-f826-7f43-a53b-1152ab9bd2bc.jsonl",
+      "sha256": "13288a3e7185714cd579c2c5c0e05ed9206b5865af816729bea1dc0856ff8576",
+      "records": 52
+    },
+    {
+      "file": "rollout-2026-12-24T18-17-16-01a2a817-6999-7ee0-9f89-5933b1b30fa1.jsonl",
+      "sha256": "7d32b2c3bdf752b397abeea437a0602196fae5364acc883398c119503c5c4eb5",
+      "records": 60
+    },
+    {
+      "file": "rollout-2026-12-24T19-13-02-01a2a84a-7735-79a2-aa45-4e32f9297fff.jsonl",
+      "sha256": "d0fa5620e497eb555fb08c47bbc44c232b63884daf33f2a932eac96f07a5ac84",
+      "records": 53
+    },
+    {
+      "file": "rollout-2026-12-24T19-38-05-01a2a861-67bc-7da0-8a32-ccf999927179.jsonl",
+      "sha256": "cdee8465e1e295a24f698bce22143f4bd795fa1d6ba5d1b6b65716a2c8b73e3b",
+      "records": 68
+    },
+    {
+      "file": "rollout-2026-12-24T19-51-40-01a2a86d-d726-77d2-a183-84155bea1e97.jsonl",
+      "sha256": "5385d7c8e0c55c67306d997daba98d67da9926cc865d31851eb3958d06ce7449",
+      "records": 64
+    },
+    {
+      "file": "rollout-2026-12-24T20-07-45-01a2a87c-8f36-75b0-9727-3437f16c6fa8.jsonl",
+      "sha256": "9c29b44413513eaa53538e82a0e699a7209366aec22aa5d88c985dcd5c62141b",
+      "records": 66
+    },
+    {
+      "file": "rollout-2026-12-24T20-30-04-01a2a890-fe77-76f2-9dec-366c2b800770.jsonl",
+      "sha256": "d7193e1cee23fed61c7deff4893e9450d0de6e2e4b52932411e7653ec8721c39",
+      "records": 83
+    },
+    {
+      "file": "rollout-2026-12-24T20-49-33-01a2a8a2-d456-7342-b9b8-648e37a23b34.jsonl",
+      "sha256": "2db010192d19f6a32262d210ed8532a9701204dddd3512df205723e9b77302a6",
+      "records": 85
+    },
+    {
+      "file": "rollout-2026-12-24T21-12-16-01a2a8b7-a207-7ef2-bdf3-fe098e240c89.jsonl",
+      "sha256": "87cbe835cb6bd9e04073a71c9f6a94a649acddaea95fd91ba9de5c12c86e3071",
+      "records": 74
+    },
+    {
+      "file": "rollout-2026-12-25T06-25-33-01a2aab2-2ead-7b42-a53f-9774e8e882fc.jsonl",
+      "sha256": "5f3a7f32bdee7688cf0d4e1923d2499c86c747156bc0ed7968a384165e8c52eb",
+      "records": 89
+    },
+    {
+      "file": "rollout-2026-12-25T06-25-49-01a2aab2-6b7b-7042-b3f1-384ca915944b.jsonl",
+      "sha256": "3d333f7f39c226ab39f3754308c288da2f08861a8857a38569c614fb999342ae",
+      "records": 899
+    },
+    {
+      "file": "rollout-2026-12-25T06-50-07-01a2aac8-a9d7-70e2-8fbf-f9966ae32f20.jsonl",
+      "sha256": "4ded8fb3cc878725e2b35c5cb9b97570ffad5a67f08f87d7f4fd947f16a6075e",
+      "records": 16
+    },
+    {
+      "file": "rollout-2026-12-25T12-00-41-01a2abe5-0095-79b1-90a1-6960912c6025.jsonl",
+      "sha256": "34cfae2632f7d976b0640392d14fb16dc98eecfa9db1d372cd15ce1f22ca770f",
+      "records": 1583
+    },
+    {
+      "file": "rollout-2026-12-25T12-00-51-01a2abe5-2833-7d11-a7fc-c750ca39719c.jsonl",
+      "sha256": "7858cfa0ed95e77d402f29a7312e602d1f7794b0d394e45fe92d9501e5aa18a1",
+      "records": 1437
+    },
+    {
+      "file": "rollout-2026-12-25T13-02-53-01a2ac1d-f2b3-7473-b118-6a77011f84c2.jsonl",
+      "sha256": "feb05addd5726d1070d58b54f5e9eed2e404aff9f776a05ade60c7937c822b34",
+      "records": 765
+    },
+    {
+      "file": "rollout-2026-12-25T13-03-07-01a2ac1e-277c-7093-8f9f-ec99804db570.jsonl",
+      "sha256": "f26099ae778ea2a858a85e18999359518e496b4bb3729fc31f5be796ec8114d9",
+      "records": 826
+    },
+    {
+      "file": "rollout-2026-12-25T19-48-20-01a2ad91-24f1-7fd2-afce-9c10b9eec579.jsonl",
+      "sha256": "c1d100ee1d9d1742f324d1b8d2e203a3e3afb205a62d6ed37dd9e1943af4f382",
+      "records": 683
+    },
+    {
+      "file": "rollout-2026-12-25T19-48-54-01a2ad91-aaf7-7c73-8ac7-691654a2479c.jsonl",
+      "sha256": "1ac7caab980484157a946acca92ec7e0b911f53fea53db162363ab47287282d0",
+      "records": 238
+    },
+    {
+      "file": "rollout-2026-12-25T22-22-09-01a2ae1d-f947-78c2-ac4c-344116c37f75.jsonl",
+      "sha256": "78210be0a1e5fba9a8d7a52545d493e5f897efda1ae2faa1d57b53521759744d",
+      "records": 520
+    },
+    {
+      "file": "rollout-2026-12-25T22-22-21-01a2ae1e-2885-7363-8a12-176cc6ce9c87.jsonl",
+      "sha256": "106f98c9f561172ac5a5954d802e3d41c7fc1ecd13f61f2a640419530b5c2a1e",
+      "records": 188
+    },
+    {
+      "file": "rollout-2026-12-26T01-22-51-01a2aec3-66e8-71c3-b9fc-7bb166d5215c.jsonl",
+      "sha256": "44fa7d3c4a253c84682bb409aba5e81b1e55dce1b9bffb7fac4c9e6388cbe461",
+      "records": 646
+    },
+    {
+      "file": "rollout-2026-12-26T01-23-03-01a2aec3-9665-7590-a838-a06dd3ada852.jsonl",
+      "sha256": "7645e69ee2622b334dcada05b504d230793187609dc7cc11b5798fe215b0bcb9",
+      "records": 273
+    },
+    {
+      "file": "rollout-2026-12-26T01-35-15-01a2aece-c2ab-75e2-b493-47ed7b03e7ad.jsonl",
+      "sha256": "3fdcc4d6b92f9d526a12863a0ecf51c6ca79ba53c789a1bc1444763e338f23c0",
+      "records": 258
+    },
+    {
+      "file": "rollout-2026-12-26T20-55-07-01a2b2f4-a695-7ec2-b998-e33f40d858a3.jsonl",
+      "sha256": "9cc048279d188bc558e59d578be3df86264cdfcc4f279f67a005d657ce987a75",
+      "records": 442
+    },
+    {
+      "file": "rollout-2026-12-26T20-55-16-01a2b2f4-cad7-7f12-b5e7-66b7077e44a7.jsonl",
+      "sha256": "6cad0f3e851f04b7e616bf905a7518e31fc9d307bf8d82f82ca496bc606a65d0",
+      "records": 407
+    },
+    {
+      "file": "rollout-2026-12-27T15-36-42-01a2b6f7-7cd7-7b63-9834-20a2f7025b4a.jsonl",
+      "sha256": "730e71b28ff6d4358580d80edcac6788c6c5d5dd211c26274c88f1072af705bd",
+      "records": 583
+    },
+    {
+      "file": "rollout-2026-12-27T15-54-24-01a2b707-b359-7743-837b-ba962815a0e8.jsonl",
+      "sha256": "1f9ae6fcfdd23ce078269a267a76a77088e4dc122382c7b76586901137b2dbfc",
+      "records": 16
+    },
+    {
+      "file": "rollout-2026-12-28T03-17-09-01a2b978-c450-70d1-b4e3-456a39acfac1.jsonl",
+      "sha256": "98171eb131544f9458c9526fd67161ae7ecfa3b6441c58a5e83cae60e968eb3c",
+      "records": 748
+    }
+  ]
+}

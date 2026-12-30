@@ -15,6 +15,7 @@ __pycache__/
 *.pdf
 *.log
 *.json
+!trace/manifest.json
 sim/src/out/
 sim/jobs/
 sim/notes/

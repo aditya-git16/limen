@@ -38,6 +38,7 @@ A separately written particle code met 5 of 7 forecasts in its first campaign, m
 | `submission/` | the solution (PDF, LaTeX, Markdown), its figures and the script that draws them |
 | `reproduce/` | solvers, particle codes, forecasts, scores and the data behind the figures; see [its README](reproduce/README.md) |
 | `log.md` | work log: what was tried, what failed, what held |
+| `trace/` | redacted `pc-trace/1` AI trajectory (`session.jsonl`, `manifest.json`) spanning 2026-12-22 to 2026-12-28 |
 | `sim/`, `work/src/` | first 1D and 2D particle codes and tests |
 
 ## Reproduce
