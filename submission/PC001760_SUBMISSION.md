@@ -152,7 +152,7 @@ $^{a}$ $n_0(T_{\mathrm{e}}/m_{\mathrm{e}})^{1/2}$. $^{b}$ Potential relative to 
 
 Table 3 specifies the particle-in-cell (PIC) calculations. The radial solver conserves angular momentum between collisions and iterates the electrostatic field at zero wall current, with a target rms change of $2\times10^{-4}\,T_{\mathrm{e}}/e$. On the plane we evolve the Vlasov–Poisson equations in time so that the emitted electron stream can excite ion waves. For the radial descents a dip must satisfy $D/L<0.90$ for more than half the averaging window.
 
-We fixed the forecasts and tolerances before the corresponding particle runs and recorded their SHA-256 fingerprints. Each test listed in table 10 retains its original score. A separate implementation by Codex used the written specification without access to the first code or sealed predictions. The disc specification disclosed the first particle result, making that comparison partly blind.
+We fixed the forecasts and tolerances before the corresponding particle runs and recorded their SHA-256 fingerprints. Each test listed in table 10 retains its original score. A separate implementation by Codex used the written specification without access to the first code or sealed predictions. The written specification and accompanying rule summary disclosed the first disc result (P4) and the strip open and closed voltages (P5), making those two comparisons partly blind while P1–P3 and the second curved-wall campaign (P2v2, P3v2) were fully blind.
 
 ## 4. Results
 
@@ -297,7 +297,7 @@ The first specification allowed two readings of the outer half. Weighting the ou
 
 Campaign 2 fixed the reference at $r\ge R+L/2$. Figure 6 compares the sealed profiles with the second code at two new radii. The curves nearly coincide through the minima. The residual panels resolve both the difference near the dip edge and a narrow reservoir feature. All four runs passed (4/4). The wall errors were 0.0051 and $0.0027\,T_{\mathrm{e}}/e$ on the cylinder and 0.0017 and $0.0019\,T_{\mathrm{e}}/e$ on the sphere. The respective width errors were 0.031 and 0.017, and 0.008 and 0.006.
 
-After the first campaign was scored, Codex, which also wrote the second code, audited the comparison and its consistency. This was not an external review, and it excluded source code and literature. Confirmation extends to the planar points P1a and P1b, the strip voltage intervention and the partly blind disc point. The new radial states are independently reproduced but were not part of this audit. Neither radial test measures the floor.
+After the first campaign was scored, Codex, which also wrote the second code, audited the comparison and its consistency. This was not an external review, and it excluded source code and literature. Confirmation extends to the blind planar points P1a and P1b and the partly blind strip voltage intervention (P5) and disc point (P4). The new radial states are independently reproduced but were not part of this audit. Neither radial test measures the floor.
 
 ## 5. Comparison with published studies
 
